@@ -394,7 +394,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public chime
   (package
     (name "chime")
-    (version "0.1.0")
+    (version "0.1.1")
     (source
       (origin
         (method git-fetch)
@@ -403,7 +403,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0mrd7xy6yqazkvr6c11mvwghx7765nzf7xkhsdpjhnm0llsq92pb"))))
+         (base32 "1lvbk20ay9sr7nbv8c2k59l8bxlb01i9zypk2h16fnl0jf7vxvjd"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()

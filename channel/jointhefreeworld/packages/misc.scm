@@ -47,8 +47,8 @@
             dusk
             mural
             chime
-            whelk-bar
-            whelk-launcher
+            sill
+            flit
             hasp
             whelk
             heks-toon))
@@ -435,19 +435,67 @@ triggers, and a GNU Guile Scheme theme.")
      "Chime owns the freedesktop notification service, history, grouping, transient toasts and the notification centre.  It takes a small palette on the command line instead of linking a bar crate.")
     (license license:expat)))
 
-(define-public whelk-bar
+(define-public sill
   (package
-    (name "whelk-bar")
+    (name "sill")
+    (version "0.3.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/sill.git")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0a874pilw0z729yb8cbg70hssm27wpqdwybmzn5b7mz8i7232mks"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "README.org"
+                             (string-append out "/share/doc/sill"))
+               (install-file "LICENSE"
+                             (string-append out "/share/licenses/sill"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/sill.lock"))
+      (list gtk gtk4-layer-shell wayland)))
+    (home-page "https://github.com/jjba23/sill")
+    (synopsis "GTK4 Wayland bar surface")
+    (description
+     "Sill owns a GTK4 layer-shell bar's typed configuration, monitor placement,
+priority fold, auto-hide, keyboard path and module lifecycle.  Its built-in
+modules cover the global menu, window and workspace tracking, the taskbar and
+the clock, including LabWC through wlr-foreign-toplevel-management.  A host may
+add its own modules, stylesheet and overflow state.")
+    (license license:expat)))
+
+(define-public flit
+  (package
+    (name "flit")
     (version "0.2.0")
     (source
       (origin
         (method git-fetch)
         (uri (git-reference
-              (url "https://github.com/jjba23/whelk-bar.git")
+              (url "https://github.com/jjba23/flit.git")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1z6bcyyqzgz3qf570ks2f6mgw2aciy37h7kakip534c3ihrp6bbd"))))
+         (base32 "15n7dj0sk100xd0p8il3wcf3gp07sigjbaqk5jpl9ycdx03xjvqq"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -464,69 +512,19 @@ triggers, and a GNU Guile Scheme theme.")
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
                (install-file "README.org"
-                             (string-append out "/share/doc/whelk-bar"))
+                             (string-append out "/share/doc/flit"))
                (install-file "LICENSE"
-                             (string-append out
-                                            "/share/licenses/whelk-bar"))))))))
+                             (string-append out "/share/licenses/flit"))))))))
     (native-inputs (list pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/whelk-bar.lock"))
-      (list gtk gtk4-layer-shell wayland)))
-    (home-page "https://github.com/jjba23/whelk-bar")
-    (synopsis "GTK4 Wayland bar surface")
-    (description
-     "Whelk-bar owns a GTK4 layer-shell bar's typed configuration, monitor
-placement, priority fold, auto-hide, keyboard path and module lifecycle.  Its
-built-in modules cover the global menu, window and workspace tracking, the
-taskbar and the clock, including LabWC through wlr-foreign-toplevel-management.
-A host may add its own modules, stylesheet and overflow state.")
-    (license license:expat)))
-
-(define-public whelk-launcher
-  (package
-    (name "whelk-launcher")
-    (version "0.1.0")
-    (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/whelk-launcher.git")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "1impjq06vbvihni7adgvmnvqry2bq6n8l8ly4qzhbdlll9mq3x7f"))))
-    (build-system cargo-build-system)
-    (arguments
-     '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "README.org"
-                             (string-append out "/share/doc/whelk-launcher"))
-               (install-file "LICENSE"
-                             (string-append out
-                                            "/share/licenses/whelk-launcher"))))))))
-    (native-inputs (list pkg-config))
-    (inputs
-     (append
-      (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/whelk-launcher.lock"))
+       (string-append %package-directory "/locks/flit.lock"))
       (list gdk-pixbuf gtk gtk4-layer-shell wayland)))
-    (home-page "https://github.com/jjba23/whelk-launcher")
+    (home-page "https://github.com/jjba23/flit")
     (synopsis "GTK4 Wayland launcher overlay")
     (description
-     "Whelk-launcher owns the searchable launcher card, its modes and key map,
+     "Flit owns the searchable launcher card, its modes and key map,
 application, command, window and file data, fuzzy ranking, calculator and
 geometry.  It is a library: a host supplies clipboard history, the focused
 application's menus and a stylesheet.")
@@ -535,7 +533,7 @@ application's menus and a stylesheet.")
 (define-public whelk
   (package
     (name "whelk")
-    (version "0.56.0")
+    (version "0.57.0")
     (source
       (origin
         (method git-fetch)
@@ -544,7 +542,7 @@ application's menus and a stylesheet.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0hbn4h5bxykrakhkpgahgqi8yf2n7z72xzgzqx0bm1dd90h500jb"))))
+         (base32 "0m70cs42g8hv01zqss7pwi7vmxqwl6pxbbxdfm7ijwn78k8mr7p2"))))
     ;; The crate graph is vendored in the source, so the build runs cargo
     ;; offline and has no crate inputs to resolve.  cargo xtask install is
     ;; what puts the Scheme modules, desktop entry and icons beside the

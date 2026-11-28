@@ -303,7 +303,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public whelk-bar
   (package
     (name "whelk-bar")
-    (version "0.1.0")
+    (version "0.2.0")
     (source
       (origin
         (method git-fetch)
@@ -312,7 +312,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0m3mksawfflzl24m586d9q3qi1fbl633a9c94xs42mw2zy8mbxjn"))))
+         (base32 "1z6bcyyqzgz3qf570ks2f6mgw2aciy37h7kakip534c3ihrp6bbd"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -343,9 +343,10 @@ triggers, and a GNU Guile Scheme theme.")
     (synopsis "GTK4 Wayland bar surface")
     (description
      "Whelk-bar owns a GTK4 layer-shell bar's typed configuration, monitor
-placement, priority fold, auto-hide, keyboard path and module lifecycle.  It is
-a library: a host supplies one widget per module kind, a stylesheet and where
-the overflow shelf's state is remembered.")
+placement, priority fold, auto-hide, keyboard path and module lifecycle.  Its
+built-in modules cover the global menu, window and workspace tracking, the
+taskbar and the clock, including LabWC through wlr-foreign-toplevel-management.
+A host may add its own modules, stylesheet and overflow state.")
     (license license:expat)))
 
 (define-public whelk-launcher
@@ -399,7 +400,7 @@ application's menus and a stylesheet.")
 (define-public whelk
   (package
     (name "whelk")
-    (version "0.55.0")
+    (version "0.56.0")
     (source
       (origin
         (method git-fetch)
@@ -408,7 +409,7 @@ application's menus and a stylesheet.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1n9q16bcrwx6aj9y1w0fgb2y1kk27yrjjbi0i98wrswmj31a8i4n"))))
+         (base32 "0hbn4h5bxykrakhkpgahgqi8yf2n7z72xzgzqx0bm1dd90h500jb"))))
     ;; The crate graph is vendored in the source, so the build runs cargo
     ;; offline and has no crate inputs to resolve.  cargo xtask install is
     ;; what puts the Scheme modules, desktop entry and icons beside the

@@ -44,6 +44,8 @@
   #:export (guile-heks-bash
             lambdock
             bibelot
+            whelk-bar
+            whelk-launcher
             hasp
             whelk
             heks-toon))
@@ -298,10 +300,106 @@ fallback, a PAM conversation and a reviewed unix_chkpwd fallback, logind
 triggers, and a GNU Guile Scheme theme.")
     (license license:expat)))
 
+(define-public whelk-bar
+  (package
+    (name "whelk-bar")
+    (version "0.1.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/whelk-bar.git")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0m3mksawfflzl24m586d9q3qi1fbl633a9c94xs42mw2zy8mbxjn"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "README.org"
+                             (string-append out "/share/doc/whelk-bar"))
+               (install-file "LICENSE"
+                             (string-append out
+                                            "/share/licenses/whelk-bar"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/whelk-bar.lock"))
+      (list gtk gtk4-layer-shell wayland)))
+    (home-page "https://github.com/jjba23/whelk-bar")
+    (synopsis "GTK4 Wayland bar surface")
+    (description
+     "Whelk-bar owns a GTK4 layer-shell bar's typed configuration, monitor
+placement, priority fold, auto-hide, keyboard path and module lifecycle.  It is
+a library: a host supplies one widget per module kind, a stylesheet and where
+the overflow shelf's state is remembered.")
+    (license license:expat)))
+
+(define-public whelk-launcher
+  (package
+    (name "whelk-launcher")
+    (version "0.1.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/whelk-launcher.git")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "1impjq06vbvihni7adgvmnvqry2bq6n8l8ly4qzhbdlll9mq3x7f"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "README.org"
+                             (string-append out "/share/doc/whelk-launcher"))
+               (install-file "LICENSE"
+                             (string-append out
+                                            "/share/licenses/whelk-launcher"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/whelk-launcher.lock"))
+      (list gdk-pixbuf gtk gtk4-layer-shell wayland)))
+    (home-page "https://github.com/jjba23/whelk-launcher")
+    (synopsis "GTK4 Wayland launcher overlay")
+    (description
+     "Whelk-launcher owns the searchable launcher card, its modes and key map,
+application, command, window and file data, fuzzy ranking, calculator and
+geometry.  It is a library: a host supplies clipboard history, the focused
+application's menus and a stylesheet.")
+    (license license:expat)))
+
 (define-public whelk
   (package
     (name "whelk")
-    (version "0.54.0")
+    (version "0.55.0")
     (source
       (origin
         (method git-fetch)
@@ -310,7 +408,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "03hl38xn3k4d2vqq3n33l3sgv788ix0jjic6lv45lk5w1zw2jy5l"))))
+         (base32 "1n9q16bcrwx6aj9y1w0fgb2y1kk27yrjjbi0i98wrswmj31a8i4n"))))
     ;; The crate graph is vendored in the source, so the build runs cargo
     ;; offline and has no crate inputs to resolve.  cargo xtask install is
     ;; what puts the Scheme modules, desktop entry and icons beside the

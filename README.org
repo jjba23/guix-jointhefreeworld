@@ -60,6 +60,8 @@ A single channel containing:
 - *hasp*, the lock screen and session authenticator whelk starts when the
   session locks;
 - *bibelot*, the floating desktop widget library whelk embeds;
+- *whelk-bar* and *whelk-launcher*, the bar surface and launcher library whelk
+  hosts, usable by another GTK4 shell;
 - *heks-toon*, the GTK4 window with the desktop's keyboard reference, wallpapers
   and palettes, painted from the palette the desktop is wearing;
 - *heks-bash*, a Bash configuration generated from Scheme;
@@ -524,8 +526,10 @@ package table names the command.
 | =guile-heks-bash= |   2.2.6 | — (library)           | Bash configuration generated from Scheme                       |
 | =lambdock=        |  2.3.2 | =lambdock=            | Wayland dock built with GTK4, configurable in Guile            |
 | =bibelot=         |   0.1.0 | — (library)           | Floating desktop widget cards                                  |
+| =whelk-bar=       |   0.1.0 | — (library)           | GTK4 layer-shell bar surface                                   |
+| =whelk-launcher=  |   0.1.0 | — (library)           | GTK4 layer-shell launcher overlay                              |
 | =hasp=            |   0.1.1 | =hasp=                | Wayland lock screen and session authenticator                  |
-| =whelk=           |  0.54.0 | =whelk=               | Desktop shell for Wayland and X11, configured in Scheme        |
+| =whelk=           |  0.55.0 | =whelk=               | Desktop shell for Wayland and X11, configured in Scheme        |
 | =heks-toon=       |   0.3.9 | =heks-toon=           | Keyboard reference, wallpapers, palettes, docs and reconfigure |
 
 ** The web site — =(jointhefreeworld packages site)=
@@ -628,7 +632,7 @@ The repository is one module per kind of package:
         guile.scm                  the Guile libraries
         applications.scm           the command-line programs
         emacs.scm                  the Emacs packages
-        misc.scm                   heks-bash, lambdock, bibelot, hasp, whelk and heks-toon
+        misc.scm                   heks-bash, lambdock, bibelot, whelk-bar, whelk-launcher, hasp, whelk and heks-toon
         site.scm                   the jointhefreeworld site builder
 #+end_example
 

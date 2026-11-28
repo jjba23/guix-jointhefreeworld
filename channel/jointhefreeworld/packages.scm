@@ -45,6 +45,8 @@
                guile-heks-bash
                lambdock
                bibelot
+               whelk-bar
+               whelk-launcher
                hasp
                whelk
                heks-toon

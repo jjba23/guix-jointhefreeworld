@@ -44,6 +44,9 @@
   #:export (guile-heks-bash
             lambdock
             bibelot
+            dusk
+            mural
+            chime
             whelk-bar
             whelk-launcher
             hasp
@@ -298,6 +301,138 @@ is a library: a host shell supplies the application, skin and settings path.")
      "Hasp is a compositor-enforced Wayland lock screen with a layer-shell
 fallback, a PAM conversation and a reviewed unix_chkpwd fallback, logind
 triggers, and a GNU Guile Scheme theme.")
+    (license license:expat)))
+
+(define-public dusk
+  (package
+    (name "dusk")
+    (version "0.1.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/dusk")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "01sd2j8gxgxdix9syjr7n2rnw7jxlhhvhy421s883phm4ihfmm2v"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "README.org"
+                             (string-append out "/share/doc/dusk"))
+               (install-file "LICENSE"
+                             (string-append out "/share/licenses/dusk"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/dusk.lock"))
+      (list gtk wayland libxcb)))
+    (home-page "https://github.com/jjba23/dusk")
+    (synopsis "Night-light daemon for Wayland and X11")
+    (description
+     "Dusk owns a night-light schedule, fade and gamma backends.  A host starts it with a configuration and stops it to turn the feature off; there is no library or socket boundary between them.")
+    (license license:expat)))
+
+(define-public mural
+  (package
+    (name "mural")
+    (version "0.1.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/mural")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "1m7g10n3m8lv0ylihsi9989m4l07gmx3g4fqhkpg1m5p2syiz43l"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "README.org"
+                             (string-append out "/share/doc/mural"))
+               (install-file "LICENSE"
+                             (string-append out "/share/licenses/mural"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/mural.lock"))
+      (list gdk-pixbuf gtk gtk4-layer-shell wayland)))
+    (home-page "https://github.com/jjba23/mural")
+    (synopsis "Standalone wallpaper engine")
+    (description
+     "Mural owns GTK4 background surfaces, a wallpaper collection, rotation, transitions and media playback.  It is configured on the command line and has no dependency on a shell.")
+    (license license:expat)))
+
+(define-public chime
+  (package
+    (name "chime")
+    (version "0.1.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/chime")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0mrd7xy6yqazkvr6c11mvwghx7765nzf7xkhsdpjhnm0llsq92pb"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "README.org"
+                             (string-append out "/share/doc/chime"))
+               (install-file "LICENSE"
+                             (string-append out "/share/licenses/chime"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/chime.lock"))
+      (list gtk gtk4-layer-shell wayland)))
+    (home-page "https://github.com/jjba23/chime")
+    (synopsis "Standalone notification daemon and centre")
+    (description
+     "Chime owns the freedesktop notification service, history, grouping, transient toasts and the notification centre.  It takes a small palette on the command line instead of linking a bar crate.")
     (license license:expat)))
 
 (define-public whelk-bar

@@ -19,6 +19,7 @@
   #:use-module (guix git-download)
   #:use-module (guix build utils)
   #:use-module (guix build-system gnu)
+  #:use-module (guix build-system trivial)
 #:use-module (guix build-system cargo)
   #:use-module (guix build-system glib-or-gtk)
 #:use-module (guix import crate)
@@ -199,7 +200,7 @@ be changed while it runs, from a REPL, without a restart.")
 (define-public bibelot
   (package
     (name "bibelot")
-    (version "0.3.0")
+    (version "0.4.0")
     (source
       (origin
         (method git-fetch)
@@ -208,7 +209,7 @@ be changed while it runs, from a REPL, without a restart.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1ds75zfbnjnch3b0vvwryvpyqdbd35f172aq34q925wwjvzq0b27"))))
+         (base32 "05azavnf5gjbl5hxb5lx1f4xh639i24s15i3j5xd7bxwbmyza0sq"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -450,7 +451,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public sill
   (package
     (name "sill")
-    (version "0.5.0")
+    (version "0.6.0")
     (source
       (origin
         (method git-fetch)
@@ -459,7 +460,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "023rkihvk0k6bfjm7vipl5qvqi35n71fnqv7wn1fjbqzadb3l1bv"))))
+         (base32 "029iwlazlqrh67hilw5b6msina8yh98qs0l9nlzfsjx557bmn7ns"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -505,7 +506,7 @@ libguile, so a session can start it without a shell.")
 (define-public flit
   (package
     (name "flit")
-    (version "0.4.0")
+    (version "0.5.0")
     (source
       (origin
         (method git-fetch)
@@ -514,7 +515,7 @@ libguile, so a session can start it without a shell.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0grzxcnki5cdnmgm5hd1b92plif9ay096a1ylky54hnzz5cqkhjx"))))
+         (base32 "0lqkq4xhy1n5pz11bw238k8vkmy6vymlijjkyw5w9c6vh129ifrx"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -560,125 +561,33 @@ application's menus when one is there.")
 (define-public whelk
   (package
     (name "whelk")
-    (version "0.61.0")
-    (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/whelk.git")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "1vv5m0sf8529ryzhr4l8cc9ipri1k1cxmn6gx4fpnrv5mr4hz9iw"))))
-    ;; The crate graph is vendored in the source, so the build runs cargo
-    ;; offline and has no crate inputs to resolve.  cargo xtask install is
-    ;; what puts the Scheme modules, desktop entry and icons beside the
-    ;; binary; a plain cargo install would leave an installed whelk without
-    ;; the files its prefix fallback looks for.
-    (build-system glib-or-gtk-build-system)
+    (version "1.0.0")
+    (source #f)
+    (build-system trivial-build-system)
     (arguments
-     ;; The wrap-glib-or-gtk phase points GSETTINGS_SCHEMA_DIR and
-     ;; GIO_EXTRA_MODULES at this closure, which is what lets the bar and the
-     ;; launcher resolve the desktop's icon theme instead of falling back to
-     ;; Adwaita.
-     (list #:parallel-build? #t
-           #:parallel-tests? #t
-           #:phases
-           #~(modify-phases %standard-phases
-               (delete 'configure)
-               ;; Cargo verifies the checksum of every vendored file.  Patching
-               ;; a shebang inside rust/vendor would therefore invalidate the
-               ;; vendor tree before the build starts; none of those scripts is
-               ;; installed or used by the crate build.
-               (delete 'patch-source-shebangs)
-               (delete 'patch-generated-file-shebangs)
-               (replace 'build
-                 (lambda _
-                   (invoke "cargo" "build" "--workspace" "--locked"
-                           "--offline" "--release")))
-               (replace 'check
-                 (lambda* (#:key tests? #:allow-other-keys)
-                   (when tests?
-                     ;; GTK tests need a display even when they never map a
-                     ;; window, and GLib must not write to the build user's
-                     ;; home.
-                     (setenv "HOME" (getcwd))
-                     (setenv "XDG_RUNTIME_DIR" (getcwd))
-                     (setenv "GTK_A11Y" "test")
-                     (setenv "GDK_BACKEND" "x11")
-                     (setenv "GSK_RENDERER" "cairo")
-                     (invoke "xvfb-run" "-a" "cargo" "test"
-                             "--workspace" "--locked" "--offline"))))
-               (replace 'install
-                 (lambda* (#:key outputs #:allow-other-keys)
-                   (invoke "cargo" "run" "--locked" "--offline"
-                           "-p" "xtask" "--" "install"
-                           "--prefix" (assoc-ref outputs "out")
-                           "--no-build")))
-               ;; `curl`, `wtype` and `cava` are called by name at run time.
-               ;; A propagated input only reaches the profile of whoever
-               ;; installs the package, and a compositor starts the shell with
-               ;; the PATH it inherited rather than a login shell's, so the
-               ;; binary carries their store paths itself.
-               (add-after 'install 'wrap-runtime-tools
-                 (lambda* (#:key inputs #:allow-other-keys)
-                   (let* ((path (string-append
-                                 (dirname (search-input-file inputs "/bin/wtype"))
-                                 ":"
-                                 (dirname (search-input-file inputs "/bin/curl"))
-                                 ":"
-                                 (dirname (search-input-file inputs "/bin/cava"))
-                                 ":"
-                                 (dirname (search-input-file inputs "/bin/hasp")))))
-                     (wrap-program (string-append #$output "/bin/whelk")
-                       `("PATH" ":" prefix (,path)))))))))
-    (native-inputs
-     ;; cargo builds and runs the Rust and Guile suites; xvfb-run supplies
-     ;; the display those GTK tests need, and dbus lets the notification
-     ;; tests start a private session bus.  The rust must be at least 1.92:
-     ;; gtk4-rs 0.11 declares that MSRV and cargo refuses an older toolchain.
-     (list (list glib "bin")
-           dbus
-           guile-3.0
-           pkg-config
-           wayland
-           rust
-           (list rust "cargo")
-           gcc-toolchain
-           xvfb-run))
-    (inputs
-     ;; libx11 is what turns a bar into a dock with EWMH struts on an X11
-     ;; desktop; without it whelk still builds and runs on Wayland alone.
-     ;; hasp is the separate lock-screen program: whelk starts it for locking
-     ;; and follows its logind session.  Carrying it here makes an installed
-     ;; whelk come with a working locker.
-     (list gtk
-           gtk4-layer-shell
-           guile-3.0
-           bash-minimal
-           libx11
-           hasp
-           ;; Called by name at run time; the wrap phase above puts them on the
-           ;; binary's PATH, and they stay propagated for a profile's scripts.
-           cava
-           curl
-           wtype))
-    ;; whelk calls wtype by name for menu shortcuts and the optional keyboard
-    ;; test path, curl to read a weather or stock card and cava for the
-    ;; visualizer; keep all three in the profile so a desktop launch sees them.
+     (list #:builder
+           #~(begin
+               (use-modules (guix build utils))
+               (mkdir-p #$output)
+               (call-with-output-file (string-append #$output "/README")
+                 (lambda (port)
+                   (display "whelk is decommissioned: the bar, launcher, cards, \
+lock screen, notifications, wallpaper and night light are separate programs, \
+installed as this package's dependencies.\n"
+                            port))))))
+    ;; The shell has no code left.  This package keeps the name meaningful for
+    ;; whoever installs a desktop by one name: installing whelk installs the
+    ;; seven programs it used to be.
     (propagated-inputs
-     (list cava wtype curl hasp))
+     (list sill flit bibelot hasp chime mural dusk))
     (home-page "https://github.com/jjba23/whelk")
-    (synopsis "Desktop shell for Wayland and X11, configured in GNU Guile Scheme")
+    (synopsis "The decomposed Wayland desktop: seven programs, one name")
     (description
-     "Whelk is a desktop shell built with GTK4.  Its bars, modules, launcher,
-notification centre and network panel are described in GNU Guile Scheme, and its
-configuration can be changed while it runs, from a REPL, without a restart.
-Bars are layer surfaces with an exclusive zone where wlr-layer-shell exists
-(niri, sway); on an X11 desktop they are dock windows with EWMH struts; and on a
-session with neither -- GNOME's Wayland session -- they degrade to ordinary
-windows instead of failing.  The shell reads the focused window and the global
-menu from niri's IPC, sway's IPC or EWMH, whichever the session provides.")
+     "Whelk used to be a single Wayland shell.  It is now seven independent
+programs -- Sill (the bar), Flit (the launcher), Bibelot (the desktop cards),
+Hasp (the lock screen), Chime (notifications), Mural (the wallpaper) and Dusk
+(the night light) -- each with its own Scheme settings file and its own
+libguile reader.  This package installs all seven and nothing else.")
     (license license:expat)))
 
 (define-public heks-toon

@@ -199,7 +199,7 @@ be changed while it runs, from a REPL, without a restart.")
 (define-public bibelot
   (package
     (name "bibelot")
-    (version "0.1.0")
+    (version "0.3.0")
     (source
       (origin
         (method git-fetch)
@@ -208,7 +208,7 @@ be changed while it runs, from a REPL, without a restart.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0s1vsndh3mr1b1x3lbam16n18dk65lfia5qcaja1xdakyn7g30gc"))))
+         (base32 "1ds75zfbnjnch3b0vvwryvpyqdbd35f172aq34q925wwjvzq0b27"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -224,9 +224,11 @@ be changed while it runs, from a REPL, without a restart.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
-               (install-file "scheme/bibelot/theme.scm"
-                             (string-append out
-                                            "/share/guile/site/3.0/bibelot"))
+               (install-file "target/release/bibelot"
+                             (string-append out "/bin"))
+               (copy-recursively "scheme/bibelot"
+                                 (string-append out
+                                                "/share/guile/site/3.0/bibelot"))
                (install-file "README.org"
                              (string-append out "/share/doc/bibelot"))
                (install-file "docs/widgets.org"
@@ -242,15 +244,16 @@ be changed while it runs, from a REPL, without a restart.")
     (home-page "https://github.com/jjba23/bibelot")
     (synopsis "Floating desktop widget cards")
     (description
-     "Bibelot owns the desktop widget catalogue, its readings, placement and
-state file, the Gtk4 card surfaces, and the (bibelot theme) Scheme module.  It
-is a library: a host shell supplies the application, skin and settings path.")
+     "Bibelot draws the desktop widget cards: the catalogue, its readings,
+placement and state file, the Gtk4 surfaces, and the (bibelot theme) and
+(bibelot config) Scheme modules.  It reads its own settings with libguile, so a
+session can start it without a shell.")
     (license license:expat)))
 
 (define-public hasp
   (package
     (name "hasp")
-    (version "0.1.1")
+    (version "0.3.0")
     (source
       (origin
         (method git-fetch)
@@ -259,7 +262,7 @@ is a library: a host shell supplies the application, skin and settings path.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1c2fygllj2ln31lcn1y7whrkcd0lw440j89i3g449r8g2rs3j244"))))
+         (base32 "097nfw2rv3ycnw3fl3fxasfcsx1af0164ycn89vgr4k33iic9nv5"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '("hasp")
@@ -280,9 +283,9 @@ is a library: a host shell supplies the application, skin and settings path.")
              (let* ((out (assoc-ref outputs "out")))
                (install-file "target/release/hasp"
                              (string-append out "/bin"))
-               (install-file "scheme/hasp/theme.scm"
-                             (string-append out
-                                            "/share/guile/site/3.0/hasp"))
+               (copy-recursively "scheme/hasp"
+                                 (string-append out
+                                                "/share/guile/site/3.0/hasp"))
                (install-file "packaging/pam/hasp-lock"
                              (string-append out "/share/doc/hasp/pam"))
                (install-file "README.org"
@@ -438,7 +441,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public sill
   (package
     (name "sill")
-    (version "0.3.0")
+    (version "0.5.0")
     (source
       (origin
         (method git-fetch)
@@ -447,7 +450,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0a874pilw0z729yb8cbg70hssm27wpqdwybmzn5b7mz8i7232mks"))))
+         (base32 "023rkihvk0k6bfjm7vipl5qvqi35n71fnqv7wn1fjbqzadb3l1bv"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -463,30 +466,37 @@ triggers, and a GNU Guile Scheme theme.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
+               (install-file "target/release/sill"
+                             (string-append out "/bin"))
+               (copy-recursively "scheme/sill"
+                                 (string-append out
+                                                "/share/guile/site/3.0/sill"))
                (install-file "README.org"
+                             (string-append out "/share/doc/sill"))
+               (install-file "NEWS.org"
                              (string-append out "/share/doc/sill"))
                (install-file "LICENSE"
                              (string-append out "/share/licenses/sill"))))))))
-    (native-inputs (list pkg-config))
+    (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
        (string-append %package-directory "/locks/sill.lock"))
-      (list gtk gtk4-layer-shell wayland)))
+      (list gtk gtk4-layer-shell guile-3.0 wayland)))
     (home-page "https://github.com/jjba23/sill")
-    (synopsis "GTK4 Wayland bar surface")
+    (synopsis "GTK4 Wayland bar program")
     (description
-     "Sill owns a GTK4 layer-shell bar's typed configuration, monitor placement,
-priority fold, auto-hide, keyboard path and module lifecycle.  Its built-in
-modules cover the global menu, window and workspace tracking, the taskbar and
-the clock, including LabWC through wlr-foreign-toplevel-management.  A host may
-add its own modules, stylesheet and overflow state.")
+     "Sill draws a GTK4 layer-shell bar: placement, the priority fold, auto-hide,
+the keyboard path, the module lifecycle, the global menu and window and
+workspace tracking, including LabWC through
+wlr-foreign-toplevel-management.  It reads its own Scheme settings with
+libguile, so a session can start it without a shell.")
     (license license:expat)))
 
 (define-public flit
   (package
     (name "flit")
-    (version "0.2.0")
+    (version "0.4.0")
     (source
       (origin
         (method git-fetch)
@@ -495,7 +505,7 @@ add its own modules, stylesheet and overflow state.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "15n7dj0sk100xd0p8il3wcf3gp07sigjbaqk5jpl9ycdx03xjvqq"))))
+         (base32 "0grzxcnki5cdnmgm5hd1b92plif9ay096a1ylky54hnzz5cqkhjx"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -511,29 +521,37 @@ add its own modules, stylesheet and overflow state.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
+               (install-file "target/release/flit"
+                             (string-append out "/bin"))
+               (copy-recursively "scheme/flit"
+                                 (string-append out
+                                                "/share/guile/site/3.0/flit"))
                (install-file "README.org"
+                             (string-append out "/share/doc/flit"))
+               (install-file "NEWS.org"
                              (string-append out "/share/doc/flit"))
                (install-file "LICENSE"
                              (string-append out "/share/licenses/flit"))))))))
-    (native-inputs (list pkg-config))
+    (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
        (string-append %package-directory "/locks/flit.lock"))
-      (list gdk-pixbuf gtk gtk4-layer-shell wayland)))
+      (list gdk-pixbuf gtk gtk4-layer-shell guile-3.0 wayland)))
     (home-page "https://github.com/jjba23/flit")
-    (synopsis "GTK4 Wayland launcher overlay")
+    (synopsis "GTK4 Wayland launcher program")
     (description
-     "Flit owns the searchable launcher card, its modes and key map,
+     "Flit draws the searchable launcher card: its modes and key map,
 application, command, window and file data, fuzzy ranking, calculator and
-geometry.  It is a library: a host supplies clipboard history, the focused
-application's menus and a stylesheet.")
+geometry.  It reads its own Scheme settings with libguile and asks a running
+shell, over a control socket, for clipboard history and the focused
+application's menus when one is there.")
     (license license:expat)))
 
 (define-public whelk
   (package
     (name "whelk")
-    (version "0.57.0")
+    (version "0.60.0")
     (source
       (origin
         (method git-fetch)
@@ -542,7 +560,7 @@ application's menus and a stylesheet.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0m70cs42g8hv01zqss7pwi7vmxqwl6pxbbxdfm7ijwn78k8mr7p2"))))
+         (base32 "0g2p013jj0wa7ffkqsfj2cjajpb9xixz7p250nrpxl5kb6wlz3xm"))))
     ;; The crate graph is vendored in the source, so the build runs cargo
     ;; offline and has no crate inputs to resolve.  cargo xtask install is
     ;; what puts the Scheme modules, desktop entry and icons beside the

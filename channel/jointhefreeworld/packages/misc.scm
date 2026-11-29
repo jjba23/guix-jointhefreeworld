@@ -451,7 +451,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public sill
   (package
     (name "sill")
-    (version "0.6.0")
+    (version "0.6.1")
     (source
       (origin
         (method git-fetch)
@@ -460,7 +460,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "029iwlazlqrh67hilw5b6msina8yh98qs0l9nlzfsjx557bmn7ns"))))
+         (base32 "1s8461gxfjzxg7vrl9wyykhw2mnd83f3nlk88ki2hi2fcll8psjm"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()

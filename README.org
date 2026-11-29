@@ -54,14 +54,11 @@ A single channel containing:
 - the *command-line programs* that build, test, migrate, generate, and deploy;
 - the *Emacs packages* for editing, testing, and looking at Emacs;
 - *lambdock*, a GTK4 Wayland dock you can reprogram while it runs;
-- *whelk*, the GTK4 desktop shell next to it: bars, launcher and panels written
-  in Scheme, a layer surface on niri and sway, a dock with struts on X11, and
-  ordinary windows where layer-shell does not exist;
-- *hasp*, the lock screen and session authenticator whelk starts when the
-  session locks;
-- *bibelot*, the floating desktop widget library whelk embeds;
-- *whelk-bar* and *whelk-launcher*, the bar surface and launcher library whelk
-  hosts, usable by another GTK4 shell;
+- the *GTK4 desktop programs* that share its session: *balkr*, the bar;
+  *hittir*, the launcher; *gagn*, the floating widget cards; *loka*, the lock
+  screen and session authenticator; *gna*, notifications; *skyla*, the wallpaper
+  engine; and *kveld*, the night light.  Each is a program of its own, with its
+  own Scheme settings file;
 - *heks-toon*, the GTK4 window with the desktop's keyboard reference, wallpapers
   and palettes, painted from the palette the desktop is wearing;
 - *heks-bash*, a Bash configuration generated from Scheme;
@@ -117,7 +114,7 @@ The full catalogue, with versions and entry points, is
 | Git                           | For the checkout workflow and for verifying the signed history.                                                    |
 | GnuPG                         | Optional, but useful for inspecting the signing key and for maintainers signing commits.                           |
 | Emacs 29.1 or newer           | Only if you want the Emacs packages.  =modusregel= asks for 29.1; the other packages are happier on older Emacsen. |
-| GTK4 and a Wayland compositor | Only if you want =lambdock=, =whelk= or =hasp=.                                                                    |
+| GTK4 and a Wayland compositor | Only if you want =lambdock=, =balkr= or =loka=.                                                                    |
 
 Nothing here needs root.  Guix installs into your profile; the packages do not
 write outside the store, and Guix manages profiles and caches.
@@ -473,8 +470,8 @@ exporter, an OpenAPI generator, and a CSS generator.
 | Package                   | Version | What it is                                             |
 |---------------------------+---------+--------------------------------------------------------|
 | =guile-kracht=            |   0.4.0 | Opt-in prelude that enhances Guile's standard library  |
-| =guile-scriba=            |   1.0.5 | Structured logging, from console lines to JSON on disk |
-| =guile-veritas=           |   1.5.4 | Testing framework with an embedded DSL                 |
+| =guile-scriba=            |   1.1.2 | Structured logging, from console lines to JSON on disk |
+| =guile-veritas=           |   1.6.0 | Testing framework with an embedded DSL                 |
 | =guile-bewaking=          |  0.5.12 | Encrypted, lifetime-limited authentication tokens      |
 | =guile-hygguile=          |  2.8.11 | Web UI components built from SXML                      |
 | =guile-orgwebalchemy=     |   1.3.5 | Org mode to HTML and Markdown converter                |
@@ -491,7 +488,7 @@ package table names the command.
 
 | Package         | Version | Command         | What it is                                       |
 |-----------------+---------+-----------------+--------------------------------------------------|
-| =maak=          |  0.25.0 | =maak=          | Command runner à la Make, with Lisp inside       |
+| =maak=          |   1.6.0 | =maak=          | Command runner à la Make, with Lisp inside       |
 | =sift=          |  1.39.6 | =sift=          | Formatter and linter for Scheme, Emacs Lisp, CL  |
 | =ggg=           |   2.1.5 | =ggg=           | SVG badge and glyph generator                    |
 | =iter-vitae=    |   1.5.7 | =iter-vitae=    | Curriculum vitae generator                       |
@@ -525,11 +522,13 @@ package table names the command.
 |-------------------+---------+-----------------------+----------------------------------------------------------------|
 | =guile-heks-bash= |   2.2.6 | — (library)           | Bash configuration generated from Scheme                       |
 | =lambdock=        |  2.3.2 | =lambdock=            | Wayland dock built with GTK4, configurable in Guile            |
-| =bibelot=         |   0.1.0 | — (library)           | Floating desktop widget cards                                  |
-| =whelk-bar=       |   0.1.0 | — (library)           | GTK4 layer-shell bar surface                                   |
-| =whelk-launcher=  |   0.1.0 | — (library)           | GTK4 layer-shell launcher overlay                              |
-| =hasp=            |   0.1.1 | =hasp=                | Wayland lock screen and session authenticator                  |
-| =whelk=           |  0.55.0 | =whelk=               | Desktop shell for Wayland and X11, configured in Scheme        |
+| =gagn=            |   0.5.0 | =gagn=                | Floating desktop widget cards                                  |
+| =loka=            |   0.4.0 | =loka=                | Wayland lock screen and session authenticator                  |
+| =kveld=           |   0.3.0 | =kveld=               | Night light for Wayland and X11, scheduled in Scheme           |
+| =skyla=           |   0.3.0 | =skyla=               | Wallpaper engine for GTK4 Wayland desktops                     |
+| =gna=             |   0.3.0 | =gna=                 | Notification daemon and notification centre                    |
+| =balkr=           |   0.8.0 | =balkr=               | GTK4 layer-shell bar, configured in Scheme                     |
+| =hittir=          |   0.6.0 | =hittir=              | Searchable launcher, configured in Scheme                      |
 | =heks-toon=       |   0.3.9 | =heks-toon=           | Keyboard reference, wallpapers, palettes, docs and reconfigure |
 
 ** The web site — =(jointhefreeworld packages site)=
@@ -632,7 +631,7 @@ The repository is one module per kind of package:
         guile.scm                  the Guile libraries
         applications.scm           the command-line programs
         emacs.scm                  the Emacs packages
-        misc.scm                   heks-bash, lambdock, bibelot, whelk-bar, whelk-launcher, hasp, whelk and heks-toon
+        misc.scm                   heks-bash, lambdock, gagn, loka, kveld, skyla, gna, balkr, hittir and heks-toon
         site.scm                   the jointhefreeworld site builder
 #+end_example
 

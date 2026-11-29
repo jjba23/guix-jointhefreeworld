@@ -45,8 +45,12 @@
        emacs-tekengrootte
        guile-heks-bash
        lambdock
-       bibelot
-       hasp
-       whelk
+       gagn
+       loka
+       kveld
+       skyla
+       gna
+       balkr
+       hittir
        heks-toon
        jointhefreeworld))

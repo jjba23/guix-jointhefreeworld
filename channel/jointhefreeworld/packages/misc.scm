@@ -6,10 +6,14 @@
 ;;; Commentary:
 ;;
 ;; A shell configuration written in Scheme, a dock written in C and GTK, the
-;; desktop shell those two belong to, its separate lock screen and widget
-;; library, and the window that shows the desktop's own keyboard reference,
-;; wallpapers and palettes.  They share nothing but their author, so each is
-;; written out in the build system it actually uses.
+;; seven GTK4 programs that share a session with them -- a bar, a launcher, the
+;; widget cards, the lock screen, notifications, the wallpaper engine and the
+;; night light -- and the window that shows the desktop's own keyboard
+;; reference, wallpapers and palettes.  They share nothing but their author, so
+;; each is written out in the build system it actually uses.
+;; The GTK4 programs pin gtk4-rs 0.11, whose MSRV is rust 1.92: a Guix that
+;; still ships rust 1.85 stops in the build phase with "requires rustc 1.92",
+;; so build them from a newer revision rather than patching these recipes.
 ;;
 ;;; Code:
 
@@ -18,20 +22,13 @@
   #:use-module (guix packages)
   #:use-module (guix git-download)
   #:use-module (guix build utils)
-  #:use-module (guix build-system gnu)
-  #:use-module (guix build-system trivial)
-#:use-module (guix build-system cargo)
+  #:use-module (guix build-system cargo)
   #:use-module (guix build-system glib-or-gtk)
-#:use-module (guix import crate)
-  #:use-module (gnu packages commencement)
   #:use-module (guix build-system guile)
-  #:use-module (guix build-system gnu)
   #:use-module (guix build-system meson)
+  #:use-module (guix import crate)
   #:use-module (gnu packages commencement)
   #:use-module ((guix licenses) #:prefix license:)
-  #:use-module (gnu packages audio)
-#:use-module (gnu packages bash)
-  #:use-module (gnu packages curl)
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages gettext)
   #:use-module (gnu packages glib)
@@ -44,18 +41,21 @@
   #:use-module (gnu packages xorg)
   #:export (guile-heks-bash
             lambdock
-            bibelot
-            dusk
-            mural
-            chime
-            sill
-            flit
-            hasp
-            whelk
+            gagn
+            loka
+            kveld
+            skyla
+            gna
+            balkr
+            hittir
             heks-toon))
 
 (define %package-directory
-  (dirname (current-filename)))
+  ;; `current-filename' is #f when Guile loads this module from its compiled
+  ;; cache, so the lock files are found through the load path that found this
+  ;; file.
+  (dirname (or (current-filename)
+               (search-path %load-path "jointhefreeworld/packages/misc.scm"))))
 
 (define-public guile-heks-bash
   (package
@@ -197,19 +197,19 @@ any monitor, and embeds a GNU Guile Scheme engine so that its configuration can
 be changed while it runs, from a REPL, without a restart.")
     (license license:expat)))
 
-(define-public bibelot
+(define-public gagn
   (package
-    (name "bibelot")
-    (version "0.4.0")
+    (name "gagn")
+    (version "0.5.0")
     (source
       (origin
         (method git-fetch)
         (uri (git-reference
-              (url "https://github.com/jjba23/bibelot.git")
+              (url "https://github.com/jjba23/gagn")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "05azavnf5gjbl5hxb5lx1f4xh639i24s15i3j5xd7bxwbmyza0sq"))))
+         (base32 "1rh7m6n1kp749n8y1pkw8fmklpi4i8rf11x2dl8l008jdajdjdgg"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -225,48 +225,58 @@ be changed while it runs, from a REPL, without a restart.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/bibelot"
+               (install-file "target/release/gagn"
                              (string-append out "/bin"))
-               (copy-recursively "scheme/bibelot"
-                                 (string-append out
-                                                "/share/guile/site/3.0/bibelot"))
+               ;; The program reads both modules at run time: the settings
+               ;; language it evaluates for the cards, and the theme it draws
+               ;; them with.
+               (install-file "scheme/gagn/config.scm"
+                             (string-append out "/share/guile/site/3.0/gagn"))
+               (install-file "scheme/gagn/theme.scm"
+                             (string-append out "/share/guile/site/3.0/gagn"))
                (install-file "README.org"
-                             (string-append out "/share/doc/bibelot"))
+                             (string-append out "/share/doc/gagn"))
+               (install-file "NEWS.org"
+                             (string-append out "/share/doc/gagn"))
+               (install-file "docs/gagn-banner.svg"
+                             (string-append out "/share/doc/gagn/docs"))
                (install-file "docs/widgets.org"
-                             (string-append out "/share/doc/bibelot"))
+                             (string-append out "/share/doc/gagn"))
                (install-file "LICENSE"
-                             (string-append out "/share/licenses/bibelot"))))))))
+                             (string-append out "/share/licenses/gagn"))))))))
     (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/bibelot.lock"))
+       (string-append %package-directory "/locks/gagn.lock"))
       (list gtk gtk4-layer-shell guile-3.0 wayland)))
-    (home-page "https://github.com/jjba23/bibelot")
+    (home-page "https://github.com/jjba23/gagn")
     (synopsis "Floating desktop widget cards")
     (description
-     "Bibelot draws the desktop widget cards: the catalogue, its readings,
-placement and state file, the Gtk4 surfaces, and the (bibelot theme) and
-(bibelot config) Scheme modules.  It reads its own settings with libguile, so a
-session can start it without a shell.")
+     "Gagn owns the desktop widget catalogue, its readings, placement and state
+file, the Gtk4 card surfaces, and its own Scheme configuration.  It runs as a
+program of its own: a shell may start it with a snapshot of the cards it placed,
+and a session may start it with nothing at all, in which case it reads
+$XDG_CONFIG_HOME/gagn/settings.scm with @code{(gagn config)} and draws the cards
+that file describes.")
     (license license:expat)))
 
-(define-public hasp
+(define-public loka
   (package
-    (name "hasp")
-    (version "0.3.0")
+    (name "loka")
+    (version "0.4.0")
     (source
       (origin
         (method git-fetch)
         (uri (git-reference
-              (url "https://github.com/jjba23/hasp.git")
+              (url "https://github.com/jjba23/loka")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "097nfw2rv3ycnw3fl3fxasfcsx1af0164ycn89vgr4k33iic9nv5"))))
+         (base32 "0fgsd7sirj1bq0061n64z55sh3g68hcagqgwlk450s6iqf0mjwnh"))))
     (build-system cargo-build-system)
     (arguments
-     '(#:cargo-package-crates '("hasp")
+     '(#:cargo-package-crates '("loka")
        #:install-source? #f
        #:phases
        (modify-phases %standard-phases
@@ -281,45 +291,48 @@ session can start it without a shell.")
                (invoke "xvfb-run" "-a" "cargo" "test" "--locked"))))
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
-             (let* ((out (assoc-ref outputs "out")))
-               (install-file "target/release/hasp"
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "target/release/loka"
                              (string-append out "/bin"))
-               (copy-recursively "scheme/hasp"
-                                 (string-append out
-                                                "/share/guile/site/3.0/hasp"))
-               (install-file "packaging/pam/hasp-lock"
-                             (string-append out "/share/doc/hasp/pam"))
+               (install-file "scheme/loka/theme.scm"
+                             (string-append out "/share/guile/site/3.0/loka"))
+               (install-file "scheme/loka/config.scm"
+                             (string-append out "/share/guile/site/3.0/loka"))
+               (install-file "packaging/pam/loka-lock"
+                             (string-append out "/share/doc/loka/pam"))
                (install-file "README.org"
-                             (string-append out "/share/doc/hasp"))
+                             (string-append out "/share/doc/loka"))
+               (install-file "NEWS.org"
+                             (string-append out "/share/doc/loka"))
                (install-file "LICENSE"
-                             (string-append out "/share/licenses/hasp"))))))))
+                             (string-append out "/share/licenses/loka"))))))))
     (native-inputs (list guile-3.0 pkg-config xvfb-run dbus))
     (inputs
      (append
       (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/hasp.lock"))
+       (string-append %package-directory "/locks/loka.lock"))
       (list gtk gtk4-layer-shell guile-3.0 linux-pam wayland)))
-    (home-page "https://github.com/jjba23/hasp")
+    (home-page "https://github.com/jjba23/loka")
     (synopsis "Wayland lock screen and session authenticator")
     (description
-     "Hasp is a compositor-enforced Wayland lock screen with a layer-shell
+     "Loka is a compositor-enforced Wayland lock screen with a layer-shell
 fallback, a PAM conversation and a reviewed unix_chkpwd fallback, logind
 triggers, and a GNU Guile Scheme theme.")
     (license license:expat)))
 
-(define-public dusk
+(define-public kveld
   (package
-    (name "dusk")
-    (version "0.2.0")
+    (name "kveld")
+    (version "0.3.0")
     (source
       (origin
         (method git-fetch)
         (uri (git-reference
-              (url "https://github.com/jjba23/dusk")
+              (url "https://github.com/jjba23/kveld")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1gpq75pw8f4hdv940p3d2445ryffw59xdsky4frkyn4qwk4n433j"))))
+         (base32 "1x33nzz23453p8vq9gpv18bfxlidv8y64v7zl8nxyiz7ykcsmsll"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -335,38 +348,50 @@ triggers, and a GNU Guile Scheme theme.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
-               (copy-recursively "scheme/dusk"
+               (install-file "target/release/kveld"
+                             (string-append out "/bin"))
+               (copy-recursively "scheme/kveld"
                                  (string-append out
-                                                "/share/guile/site/3.0/dusk"))
+                                                "/share/guile/site/3.0/kveld"))
                (install-file "README.org"
-                             (string-append out "/share/doc/dusk"))
+                             (string-append out "/share/doc/kveld"))
+               (install-file "NEWS.org"
+                             (string-append out "/share/doc/kveld"))
+               (copy-recursively "doc"
+                                 (string-append out "/share/doc/kveld/doc"))
                (install-file "LICENSE"
-                             (string-append out "/share/licenses/dusk"))))))))
-    (native-inputs (list guile-3.0 pkg-config))
+                             (string-append out "/share/licenses/kveld"))))))))
+    (native-inputs (list pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/dusk.lock"))
-      (list gtk guile-3.0 wayland libxcb)))
-    (home-page "https://github.com/jjba23/dusk")
+       (string-append %package-directory "/locks/kveld.lock"))
+      (list gtk guile-3.0 libxcb)))
+    (home-page "https://github.com/jjba23/kveld")
     (synopsis "Night-light daemon for Wayland and X11")
     (description
-     "Dusk owns a night-light schedule, fade and gamma backends.  A host starts it with a configuration and stops it to turn the feature off; there is no library or socket boundary between them.")
+     "Kveld warms the screen on a schedule.  It uses the compositor's
+wlr-gamma-control protocol on Wayland and RandR on X11, fades both ends of the
+schedule, and restores the original gamma table when it exits.  It reads its own
+Scheme settings file with libguile, so it is configured by @code{(kveld config)}
+in $XDG_CONFIG_HOME/kveld/settings.scm rather than by a shell, and a running
+daemon can be flipped with @command{kveld --toggle} over a per-user control
+socket.")
     (license license:expat)))
 
-(define-public mural
+(define-public skyla
   (package
-    (name "mural")
-    (version "0.2.0")
+    (name "skyla")
+    (version "0.3.0")
     (source
       (origin
         (method git-fetch)
         (uri (git-reference
-              (url "https://github.com/jjba23/mural")
+              (url "https://github.com/jjba23/skyla")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1m4y1bv414qgq4vw9nrzq5k9pwwi1jsfr17df0446xdh73pclsp0"))))
+         (base32 "0cni1ql8pqwdf8lgy4abc5gqp7n9sb7jav5jfn1zdjxn20953h4q"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -382,140 +407,160 @@ triggers, and a GNU Guile Scheme theme.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
-               (copy-recursively "scheme/mural"
-                                 (string-append out
-                                                "/share/guile/site/3.0/mural"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/mural"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/mural"))))))))
-    (native-inputs (list guile-3.0 pkg-config))
-    (inputs
-     (append
-      (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/mural.lock"))
-      (list gdk-pixbuf gtk gtk4-layer-shell wayland)))
-    (home-page "https://github.com/jjba23/mural")
-    (synopsis "Standalone wallpaper engine")
-    (description
-     "Mural owns GTK4 background surfaces, a wallpaper collection, rotation, transitions and media playback.  It is configured on the command line and has no dependency on a shell.")
-    (license license:expat)))
-
-(define-public chime
-  (package
-    (name "chime")
-    (version "0.2.0")
-    (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/chime")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "0m378ph5binrhh4yqr7p84zn11mggmxdpbkc2j4l1342yjsfd5kj"))))
-    (build-system cargo-build-system)
-    (arguments
-     '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (copy-recursively "scheme/chime"
-                                 (string-append out
-                                                "/share/guile/site/3.0/chime"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/chime"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/chime"))))))))
-    (native-inputs (list guile-3.0 pkg-config))
-    (inputs
-     (append
-      (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/chime.lock"))
-      (list gtk guile-3.0 gtk4-layer-shell wayland)))
-    (home-page "https://github.com/jjba23/chime")
-    (synopsis "Standalone notification daemon and centre")
-    (description
-     "Chime owns the freedesktop notification service, history, grouping, transient toasts and the notification centre.  It takes a small palette on the command line instead of linking a bar crate.")
-    (license license:expat)))
-
-(define-public sill
-  (package
-    (name "sill")
-    (version "0.6.1")
-    (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/sill.git")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "1s8461gxfjzxg7vrl9wyykhw2mnd83f3nlk88ki2hi2fcll8psjm"))))
-    (build-system cargo-build-system)
-    (arguments
-     '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/sill"
+               (install-file "target/release/skyla"
                              (string-append out "/bin"))
-               (copy-recursively "scheme/sill"
+               (copy-recursively "scheme/skyla"
                                  (string-append out
-                                                "/share/guile/site/3.0/sill"))
+                                                "/share/guile/site/3.0/skyla"))
                (install-file "README.org"
-                             (string-append out "/share/doc/sill"))
+                             (string-append out "/share/doc/skyla"))
                (install-file "NEWS.org"
-                             (string-append out "/share/doc/sill"))
+                             (string-append out "/share/doc/skyla"))
                (install-file "LICENSE"
-                             (string-append out "/share/licenses/sill"))))))))
-    (native-inputs (list guile-3.0 pkg-config))
+                             (string-append out "/share/licenses/skyla"))))))))
+    (native-inputs (list pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/sill.lock"))
+       (string-append %package-directory "/locks/skyla.lock"))
+      (list gdk-pixbuf guile-3.0 gtk gtk4-layer-shell wayland)))
+    (home-page "https://github.com/jjba23/skyla")
+    (synopsis "Standalone wallpaper engine for GTK4 Wayland desktops")
+    (description
+     "Skyla owns the background layer: one layer-shell surface per output,
+images and videos, crossfades, a rotated collection and hotplug handling.  It
+reads its own Scheme settings with libguile, so a session can start it without a
+shell to evaluate a configuration for it, and the command line still overrides
+the file.")
+    (license license:expat)))
+
+(define-public gna
+  (package
+    (name "gna")
+    (version "0.3.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/gna")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0fp34f4j2jxsfsyqhpdyjx55xkqzymnakw8q1l8hjlv2js9yf1hg"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "target/release/gna"
+                             (string-append out "/bin"))
+               ;; The settings language, where `scheme_paths' looks for it.
+               (copy-recursively "scheme/gna"
+                                 (string-append out
+                                                "/share/guile/site/3.0/gna"))
+               (install-file "README.org"
+                             (string-append out "/share/doc/gna"))
+               (install-file "NEWS.org"
+                             (string-append out "/share/doc/gna"))
+               (install-file "assets/gna.svg"
+                             (string-append out "/share/doc/gna/assets"))
+               (install-file "LICENSE"
+                             (string-append out "/share/licenses/gna"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/gna.lock"))
       (list gtk gtk4-layer-shell guile-3.0 wayland)))
-    (home-page "https://github.com/jjba23/sill")
+    (home-page "https://github.com/jjba23/gna")
+    (synopsis "Standalone notification daemon and centre for GTK4 desktops")
+    (description
+     "Gna owns the desktop notification service, stores history, groups it by
+application, draws transient toasts and opens a notification centre.  It is a
+program with no dependency on a shell or a bar: it reads its own Scheme settings
+with libguile.")
+    (license license:expat)))
+
+(define-public balkr
+  (package
+    (name "balkr")
+    (version "0.8.0")
+    (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/jjba23/balkr")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "1w89g4xbky8y9g5dv0j9a5df8qimxrkky64nhvs2hvz6zp2ycklg"))))
+    (build-system cargo-build-system)
+    (arguments
+     '(#:cargo-package-crates '()
+       #:install-source? #f
+       #:phases
+       (modify-phases %standard-phases
+         (replace 'check
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (setenv "HOME" (getcwd))
+               (setenv "XDG_RUNTIME_DIR" (getcwd))
+               (invoke "cargo" "test" "--locked"))))
+         (replace 'install
+           (lambda* (#:key outputs #:allow-other-keys)
+             (let ((out (assoc-ref outputs "out")))
+               (install-file "target/release/balkr"
+                             (string-append out "/bin"))
+               (copy-recursively "scheme/balkr"
+                                 (string-append out
+                                                "/share/guile/site/3.0/balkr"))
+               (install-file "README.org"
+                             (string-append out "/share/doc/balkr"))
+               (install-file "NEWS.org"
+                             (string-append out "/share/doc/balkr"))
+               (install-file "LICENSE"
+                             (string-append out "/share/licenses/balkr"))))))))
+    (native-inputs (list pkg-config))
+    (inputs
+     (append
+      (cargo-inputs-from-lockfile
+       (string-append %package-directory "/locks/balkr.lock"))
+      (list gtk gtk4-layer-shell wayland)))
+    (home-page "https://github.com/jjba23/balkr")
     (synopsis "GTK4 Wayland bar program")
     (description
-     "Sill draws a GTK4 layer-shell bar: placement, the priority fold, auto-hide,
-the keyboard path, the module lifecycle, the global menu and window and
-workspace tracking, including LabWC through
-wlr-foreign-toplevel-management.  It reads its own Scheme settings with
-libguile, so a session can start it without a shell.")
+     "Balkr is a GTK4 layer-shell bar program for Wayland, and the library
+behind it.  It reads its own Scheme configuration, owns a bar's typed settings,
+monitor placement, priority fold, auto-hide, keyboard path and module lifecycle,
+and ships the global-menu corpus it uses.  Its built-in modules cover the global
+menu, window and workspace tracking, the taskbar and the clock, including LabWC
+through wlr-foreign-toplevel-management.  A host may add its own modules,
+stylesheet and overflow state.")
     (license license:expat)))
 
-(define-public flit
+(define-public hittir
   (package
-    (name "flit")
-    (version "0.5.0")
+    (name "hittir")
+    (version "0.6.0")
     (source
       (origin
         (method git-fetch)
         (uri (git-reference
-              (url "https://github.com/jjba23/flit.git")
+              (url "https://github.com/jjba23/hittir")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0lqkq4xhy1n5pz11bw238k8vkmy6vymlijjkyw5w9c6vh129ifrx"))))
+         (base32 "0x6lp7cxj6py816jk2z43x122hnf54h0llvi902l4rspz5249cf8"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -531,63 +576,32 @@ libguile, so a session can start it without a shell.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/flit"
+               (install-file "target/release/hittir"
                              (string-append out "/bin"))
-               (copy-recursively "scheme/flit"
-                                 (string-append out
-                                                "/share/guile/site/3.0/flit"))
+               (install-file "scheme/hittir/config.scm"
+                             (string-append out
+                                            "/share/guile/site/3.0/hittir"))
                (install-file "README.org"
-                             (string-append out "/share/doc/flit"))
+                             (string-append out "/share/doc/hittir"))
                (install-file "NEWS.org"
-                             (string-append out "/share/doc/flit"))
+                             (string-append out "/share/doc/hittir"))
                (install-file "LICENSE"
-                             (string-append out "/share/licenses/flit"))))))))
+                             (string-append out "/share/licenses/hittir"))))))))
     (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
-       (string-append %package-directory "/locks/flit.lock"))
+       (string-append %package-directory "/locks/hittir.lock"))
       (list gdk-pixbuf gtk gtk4-layer-shell guile-3.0 wayland)))
-    (home-page "https://github.com/jjba23/flit")
-    (synopsis "GTK4 Wayland launcher program")
+    (home-page "https://github.com/jjba23/hittir")
+    (synopsis "Searchable GTK4 layer-shell launcher for Wayland")
     (description
-     "Flit draws the searchable launcher card: its modes and key map,
-application, command, window and file data, fuzzy ranking, calculator and
-geometry.  It reads its own Scheme settings with libguile and asks a running
-shell, over a control socket, for clipboard history and the focused
-application's menus when one is there.")
-    (license license:expat)))
-
-(define-public whelk
-  (package
-    (name "whelk")
-    (version "1.0.0")
-    (source #f)
-    (build-system trivial-build-system)
-    (arguments
-     (list #:builder
-           #~(begin
-               (use-modules (guix build utils))
-               (mkdir-p #$output)
-               (call-with-output-file (string-append #$output "/README")
-                 (lambda (port)
-                   (display "whelk is decommissioned: the bar, launcher, cards, \
-lock screen, notifications, wallpaper and night light are separate programs, \
-installed as this package's dependencies.\n"
-                            port))))))
-    ;; The shell has no code left.  This package keeps the name meaningful for
-    ;; whoever installs a desktop by one name: installing whelk installs the
-    ;; seven programs it used to be.
-    (propagated-inputs
-     (list sill flit bibelot hasp chime mural dusk))
-    (home-page "https://github.com/jjba23/whelk")
-    (synopsis "The decomposed Wayland desktop: seven programs, one name")
-    (description
-     "Whelk used to be a single Wayland shell.  It is now seven independent
-programs -- Sill (the bar), Flit (the launcher), Bibelot (the desktop cards),
-Hasp (the lock screen), Chime (notifications), Mural (the wallpaper) and Dusk
-(the night light) -- each with its own Scheme settings file and its own
-libguile reader.  This package installs all seven and nothing else.")
+     "Hittir draws one searchable card for applications, PATH commands, Niri
+windows, files, SSH hosts, web queries, arithmetic, clipboard history and the
+session menu.  It reads its own GNU Guile Scheme settings with libguile in its
+own process, paints its own layer-shell surface, and starts the programs its
+actions name.  It is also a library: a host supplies clipboard history, the
+focused application's menus and a stylesheet.")
     (license license:expat)))
 
 (define-public heks-toon

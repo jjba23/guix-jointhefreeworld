@@ -310,6 +310,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "gna"
+version = "0.3.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "libc",
+ "pkg-config",
+ "tempfile",
+]
+
+[[package]]
 name = "gobject-sys"
 version = "0.22.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -457,18 +468,6 @@ name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
-
-[[package]]
-name = "hasp"
-version = "0.3.0"
-dependencies = [
- "gio",
- "gtk4",
- "gtk4-layer-shell",
- "libc",
- "pkg-config",
- "tempfile",
-]
 
 [[package]]
 name = "heck"

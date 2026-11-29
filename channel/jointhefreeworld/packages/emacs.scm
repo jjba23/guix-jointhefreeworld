@@ -25,20 +25,20 @@
 (define-public emacs-maak
   (package
     (name "emacs-maak")
-    (version "0.9.3")
+    (version "0.10.4")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://codeberg.org/jjba23/maak.el.git")
+             (url "https://github.com/jjba23/maak.el.git")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1hr4rbn9764alwrr0z6k8gfn1apvfxxx4fy55jjqzm6sjmf4hq4b"))))
+        (base32 "1b5a4bdg02r6dl2pnrklmlvx2pad4151hm5ay926fl64lg0q9xwx"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
-    (home-page "https://codeberg.org/jjba23/maak.el")
+    (home-page "https://github.com/jjba23/maak.el")
     (synopsis "Run Maak tasks from Emacs")
     (description
      "maak.el integrates the Maak command runner into Emacs.  It discovers the

@@ -309,7 +309,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public dusk
   (package
     (name "dusk")
-    (version "0.1.0")
+    (version "0.2.0")
     (source
       (origin
         (method git-fetch)
@@ -318,7 +318,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "01sd2j8gxgxdix9syjr7n2rnw7jxlhhvhy421s883phm4ihfmm2v"))))
+         (base32 "1gpq75pw8f4hdv940p3d2445ryffw59xdsky4frkyn4qwk4n433j"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -334,16 +334,19 @@ triggers, and a GNU Guile Scheme theme.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
+               (copy-recursively "scheme/dusk"
+                                 (string-append out
+                                                "/share/guile/site/3.0/dusk"))
                (install-file "README.org"
                              (string-append out "/share/doc/dusk"))
                (install-file "LICENSE"
                              (string-append out "/share/licenses/dusk"))))))))
-    (native-inputs (list pkg-config))
+    (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
        (string-append %package-directory "/locks/dusk.lock"))
-      (list gtk wayland libxcb)))
+      (list gtk guile-3.0 wayland libxcb)))
     (home-page "https://github.com/jjba23/dusk")
     (synopsis "Night-light daemon for Wayland and X11")
     (description
@@ -353,7 +356,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public mural
   (package
     (name "mural")
-    (version "0.1.0")
+    (version "0.2.0")
     (source
       (origin
         (method git-fetch)
@@ -362,7 +365,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1m7g10n3m8lv0ylihsi9989m4l07gmx3g4fqhkpg1m5p2syiz43l"))))
+         (base32 "1m4y1bv414qgq4vw9nrzq5k9pwwi1jsfr17df0446xdh73pclsp0"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -378,11 +381,14 @@ triggers, and a GNU Guile Scheme theme.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
+               (copy-recursively "scheme/mural"
+                                 (string-append out
+                                                "/share/guile/site/3.0/mural"))
                (install-file "README.org"
                              (string-append out "/share/doc/mural"))
                (install-file "LICENSE"
                              (string-append out "/share/licenses/mural"))))))))
-    (native-inputs (list pkg-config))
+    (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
@@ -397,7 +403,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public chime
   (package
     (name "chime")
-    (version "0.1.1")
+    (version "0.2.0")
     (source
       (origin
         (method git-fetch)
@@ -406,7 +412,7 @@ triggers, and a GNU Guile Scheme theme.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1lvbk20ay9sr7nbv8c2k59l8bxlb01i9zypk2h16fnl0jf7vxvjd"))))
+         (base32 "0m378ph5binrhh4yqr7p84zn11mggmxdpbkc2j4l1342yjsfd5kj"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -422,16 +428,19 @@ triggers, and a GNU Guile Scheme theme.")
          (replace 'install
            (lambda* (#:key outputs #:allow-other-keys)
              (let ((out (assoc-ref outputs "out")))
+               (copy-recursively "scheme/chime"
+                                 (string-append out
+                                                "/share/guile/site/3.0/chime"))
                (install-file "README.org"
                              (string-append out "/share/doc/chime"))
                (install-file "LICENSE"
                              (string-append out "/share/licenses/chime"))))))))
-    (native-inputs (list pkg-config))
+    (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
       (cargo-inputs-from-lockfile
        (string-append %package-directory "/locks/chime.lock"))
-      (list gtk gtk4-layer-shell wayland)))
+      (list gtk guile-3.0 gtk4-layer-shell wayland)))
     (home-page "https://github.com/jjba23/chime")
     (synopsis "Standalone notification daemon and centre")
     (description
@@ -551,7 +560,7 @@ application's menus when one is there.")
 (define-public whelk
   (package
     (name "whelk")
-    (version "0.60.0")
+    (version "0.61.0")
     (source
       (origin
         (method git-fetch)
@@ -560,7 +569,7 @@ application's menus when one is there.")
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "0g2p013jj0wa7ffkqsfj2cjajpb9xixz7p250nrpxl5kb6wlz3xm"))))
+         (base32 "1vv5m0sf8529ryzhr4l8cc9ipri1k1cxmn6gx4fpnrv5mr4hz9iw"))))
     ;; The crate graph is vendored in the source, so the build runs cargo
     ;; offline and has no crate inputs to resolve.  cargo xtask install is
     ;; what puts the Scheme modules, desktop entry and icons beside the

@@ -567,6 +567,15 @@ stylesheet and overflow state.")
                               #:install-source? #f
                               #:phases
                               (modify-phases %standard-phases
+                                (add-before 'check 'patch-test-shell
+                                  (lambda _
+                                    ;; The fake clipboard tools the tests spawn
+                                    ;; carry `#!/bin/sh', which a build
+                                    ;; environment has no /bin for; hand them
+                                    ;; the bash the build runs under instead.
+                                    (substitute* "src/cliphist.rs"
+                                      (("#!/bin/sh")
+                                       (string-append "#!" (which "bash"))))))
                                 (replace 'check
                                   (lambda* (#:key tests? #:allow-other-keys)
                                     (when tests?

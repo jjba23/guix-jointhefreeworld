@@ -24,6 +24,14 @@
 (define channel-directory
   "channel")
 
+;; The Guix revision the checks build against: `maak build' and `maak check'
+;; go through `guix time-machine' with this file, so a release is built by the
+;; Guix the pin names and not by whatever `guix' the machine has installed.
+;; The GTK4 programs need rust 1.92 and Guix 1.5 ships 1.85, so an unpinned
+;; build stops in the build phase; the pin is the same one heks-linux uses.
+(define channels-pin
+  "channels-ci.scm")
+
 ;; The first signed commit and its signer: the channel introduction users put
 ;; in their channels.scm.  These are the same values as in channels.scm.
 (define introductory-commit
@@ -78,13 +86,23 @@
   "List the available tasks."
   (list-tasks))
 
+(define (pinned-guix)
+  "Return the command prefix that runs Guix at the revision channels-pin names."
+  (list "guix" "time-machine"
+        (string-append "--channels=" channels-pin) "--"))
+
 (define* (build #:optional package)
-  "Build PACKAGE, or every package in the channel when none is given."
+  "Build PACKAGE, or every package in the channel when none is given.
+
+The build runs in the pinned Guix revision rather than in the installed one:
+the GTK4 programs need rust 1.92 and Guix 1.5 ships 1.85, so an unpinned build
+stops in the build phase with the crates' own MSRV message."
   (if package
-    (run (list "guix" "build" "-L" channel-directory package)
+    (run (append (pinned-guix)
+                 (list "build" "-L" channel-directory package))
          #:verbose? #t)
-    (run (list "guix" "build" "-L" channel-directory
-               "-m" "manifest.scm")
+    (run (append (pinned-guix)
+                 (list "build" "-L" channel-directory "-m" "manifest.scm"))
          #:verbose? #t)))
 
 (define* (lint #:optional package)
@@ -135,9 +153,20 @@ network, so it is not part of `maak check'."
        #:verbose? #t))
 
 (define (fmt)
-  "Format every Scheme source with the Guix style guide."
+  "Format every Scheme source the way the project's formatter writes it."
   (run (list "find" "." "-maxdepth" "8" "-name" "*.scm" "-type" "f"
              "-exec" "sift" "format" "--write" "{}" ";")
+       #:verbose? #t))
+
+(define (check-formatting)
+  "Fail when a Scheme source is not the way the formatter would write it.
+
+`maak fmt' rewrites the tree it is judging, so it cannot fail on a file nobody
+formatted; this asks the same formatter to check instead of write, which is
+the question a gate can ask."
+  ;; `sift check' takes the directory and recurses, so its exit status is the
+  ;; task's: a `find -exec' would run the check and report nothing.
+  (run (list "sift" "check" ".")
        #:verbose? #t))
 
 (define (authenticate)

@@ -55,7 +55,7 @@
   ;; cache, so the lock files are found through the load path that found this
   ;; file.
   (dirname (or (current-filename)
-               (search-path %load-path "jointhefreeworld/packages/misc.scm"))))
+             (search-path %load-path "jointhefreeworld/packages/misc.scm"))))
 
 (define-public guile-heks-bash
   (package
@@ -202,48 +202,48 @@ be changed while it runs, from a REPL, without a restart.")
     (name "gagn")
     (version "0.5.0")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/gagn")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "1rh7m6n1kp749n8y1pkw8fmklpi4i8rf11x2dl8l008jdajdjdgg"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/gagn")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1rh7m6n1kp749n8y1pkw8fmklpi4i8rf11x2dl8l008jdajdjdgg"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/gagn"
-                             (string-append out "/bin"))
-               ;; The program reads both modules at run time: the settings
-               ;; language it evaluates for the cards, and the theme it draws
-               ;; them with.
-               (install-file "scheme/gagn/config.scm"
-                             (string-append out "/share/guile/site/3.0/gagn"))
-               (install-file "scheme/gagn/theme.scm"
-                             (string-append out "/share/guile/site/3.0/gagn"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/gagn"))
-               (install-file "NEWS.org"
-                             (string-append out "/share/doc/gagn"))
-               (install-file "docs/gagn-banner.svg"
-                             (string-append out "/share/doc/gagn/docs"))
-               (install-file "docs/widgets.org"
-                             (string-append out "/share/doc/gagn"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/gagn"))))))))
+                              #:install-source? #f
+                              #:phases
+                              (modify-phases %standard-phases
+                                (replace 'check
+                                  (lambda* (#:key tests? #:allow-other-keys)
+                                    (when tests?
+                                      (setenv "HOME" (getcwd))
+                                      (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      (invoke "cargo" "test" "--locked"))))
+                                (replace 'install
+                                  (lambda* (#:key outputs #:allow-other-keys)
+                                    (let ((out (assoc-ref outputs "out")))
+                                      (install-file "target/release/gagn"
+                                                    (string-append out "/bin"))
+                                      ;; The program reads both modules at run time: the settings
+                                      ;; language it evaluates for the cards, and the theme it draws
+                                      ;; them with.
+                                      (install-file "scheme/gagn/config.scm"
+                                                    (string-append out "/share/guile/site/3.0/gagn"))
+                                      (install-file "scheme/gagn/theme.scm"
+                                                    (string-append out "/share/guile/site/3.0/gagn"))
+                                      (install-file "README.org"
+                                                    (string-append out "/share/doc/gagn"))
+                                      (install-file "NEWS.org"
+                                                    (string-append out "/share/doc/gagn"))
+                                      (install-file "docs/gagn-banner.svg"
+                                                    (string-append out "/share/doc/gagn/docs"))
+                                      (install-file "docs/widgets.org"
+                                                    (string-append out "/share/doc/gagn"))
+                                      (install-file "LICENSE"
+                                                    (string-append out "/share/licenses/gagn"))))))))
     (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append
@@ -266,46 +266,46 @@ that file describes.")
     (name "loka")
     (version "0.4.0")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/loka")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "0fgsd7sirj1bq0061n64z55sh3g68hcagqgwlk450s6iqf0mjwnh"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/loka")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0fgsd7sirj1bq0061n64z55sh3g68hcagqgwlk450s6iqf0mjwnh"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '("loka")
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (setenv "GTK_A11Y" "test")
-               (setenv "GDK_BACKEND" "x11")
-               (setenv "GSK_RENDERER" "cairo")
-               (invoke "xvfb-run" "-a" "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/loka"
-                             (string-append out "/bin"))
-               (install-file "scheme/loka/theme.scm"
-                             (string-append out "/share/guile/site/3.0/loka"))
-               (install-file "scheme/loka/config.scm"
-                             (string-append out "/share/guile/site/3.0/loka"))
-               (install-file "packaging/pam/loka-lock"
-                             (string-append out "/share/doc/loka/pam"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/loka"))
-               (install-file "NEWS.org"
-                             (string-append out "/share/doc/loka"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/loka"))))))))
+                              #:install-source? #f
+                              #:phases
+                              (modify-phases %standard-phases
+                                (replace 'check
+                                  (lambda* (#:key tests? #:allow-other-keys)
+                                    (when tests?
+                                      (setenv "HOME" (getcwd))
+                                      (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      (setenv "GTK_A11Y" "test")
+                                      (setenv "GDK_BACKEND" "x11")
+                                      (setenv "GSK_RENDERER" "cairo")
+                                      (invoke "xvfb-run" "-a" "cargo" "test" "--locked"))))
+                                (replace 'install
+                                  (lambda* (#:key outputs #:allow-other-keys)
+                                    (let ((out (assoc-ref outputs "out")))
+                                      (install-file "target/release/loka"
+                                                    (string-append out "/bin"))
+                                      (install-file "scheme/loka/theme.scm"
+                                                    (string-append out "/share/guile/site/3.0/loka"))
+                                      (install-file "scheme/loka/config.scm"
+                                                    (string-append out "/share/guile/site/3.0/loka"))
+                                      (install-file "packaging/pam/loka-lock"
+                                                    (string-append out "/share/doc/loka/pam"))
+                                      (install-file "README.org"
+                                                    (string-append out "/share/doc/loka"))
+                                      (install-file "NEWS.org"
+                                                    (string-append out "/share/doc/loka"))
+                                      (install-file "LICENSE"
+                                                    (string-append out "/share/licenses/loka"))))))))
     (native-inputs (list guile-3.0 pkg-config xvfb-run dbus))
     (inputs
      (append
@@ -325,42 +325,42 @@ triggers, and a GNU Guile Scheme theme.")
     (name "kveld")
     (version "0.3.0")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/kveld")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "1x33nzz23453p8vq9gpv18bfxlidv8y64v7zl8nxyiz7ykcsmsll"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/kveld")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1x33nzz23453p8vq9gpv18bfxlidv8y64v7zl8nxyiz7ykcsmsll"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/kveld"
-                             (string-append out "/bin"))
-               (copy-recursively "scheme/kveld"
-                                 (string-append out
-                                                "/share/guile/site/3.0/kveld"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/kveld"))
-               (install-file "NEWS.org"
-                             (string-append out "/share/doc/kveld"))
-               (copy-recursively "doc"
-                                 (string-append out "/share/doc/kveld/doc"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/kveld"))))))))
+                              #:install-source? #f
+                              #:phases
+                              (modify-phases %standard-phases
+                                (replace 'check
+                                  (lambda* (#:key tests? #:allow-other-keys)
+                                    (when tests?
+                                      (setenv "HOME" (getcwd))
+                                      (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      (invoke "cargo" "test" "--locked"))))
+                                (replace 'install
+                                  (lambda* (#:key outputs #:allow-other-keys)
+                                    (let ((out (assoc-ref outputs "out")))
+                                      (install-file "target/release/kveld"
+                                                    (string-append out "/bin"))
+                                      (copy-recursively "scheme/kveld"
+                                                        (string-append out
+                                                                       "/share/guile/site/3.0/kveld"))
+                                      (install-file "README.org"
+                                                    (string-append out "/share/doc/kveld"))
+                                      (install-file "NEWS.org"
+                                                    (string-append out "/share/doc/kveld"))
+                                      (copy-recursively "doc"
+                                                        (string-append out "/share/doc/kveld/doc"))
+                                      (install-file "LICENSE"
+                                                    (string-append out "/share/licenses/kveld"))))))))
     (native-inputs (list pkg-config))
     (inputs
      (append
@@ -384,40 +384,40 @@ socket.")
     (name "skyla")
     (version "0.3.0")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/skyla")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "0cni1ql8pqwdf8lgy4abc5gqp7n9sb7jav5jfn1zdjxn20953h4q"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/skyla")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0cni1ql8pqwdf8lgy4abc5gqp7n9sb7jav5jfn1zdjxn20953h4q"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/skyla"
-                             (string-append out "/bin"))
-               (copy-recursively "scheme/skyla"
-                                 (string-append out
-                                                "/share/guile/site/3.0/skyla"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/skyla"))
-               (install-file "NEWS.org"
-                             (string-append out "/share/doc/skyla"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/skyla"))))))))
+                              #:install-source? #f
+                              #:phases
+                              (modify-phases %standard-phases
+                                (replace 'check
+                                  (lambda* (#:key tests? #:allow-other-keys)
+                                    (when tests?
+                                      (setenv "HOME" (getcwd))
+                                      (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      (invoke "cargo" "test" "--locked"))))
+                                (replace 'install
+                                  (lambda* (#:key outputs #:allow-other-keys)
+                                    (let ((out (assoc-ref outputs "out")))
+                                      (install-file "target/release/skyla"
+                                                    (string-append out "/bin"))
+                                      (copy-recursively "scheme/skyla"
+                                                        (string-append out
+                                                                       "/share/guile/site/3.0/skyla"))
+                                      (install-file "README.org"
+                                                    (string-append out "/share/doc/skyla"))
+                                      (install-file "NEWS.org"
+                                                    (string-append out "/share/doc/skyla"))
+                                      (install-file "LICENSE"
+                                                    (string-append out "/share/licenses/skyla"))))))))
     (native-inputs (list pkg-config))
     (inputs
      (append
@@ -439,43 +439,43 @@ the file.")
     (name "gna")
     (version "0.3.0")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/gna")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "0fp34f4j2jxsfsyqhpdyjx55xkqzymnakw8q1l8hjlv2js9yf1hg"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/gna")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0fp34f4j2jxsfsyqhpdyjx55xkqzymnakw8q1l8hjlv2js9yf1hg"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/gna"
-                             (string-append out "/bin"))
-               ;; The settings language, where `scheme_paths' looks for it.
-               (copy-recursively "scheme/gna"
-                                 (string-append out
-                                                "/share/guile/site/3.0/gna"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/gna"))
-               (install-file "NEWS.org"
-                             (string-append out "/share/doc/gna"))
-               (install-file "assets/gna.svg"
-                             (string-append out "/share/doc/gna/assets"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/gna"))))))))
+                              #:install-source? #f
+                              #:phases
+                              (modify-phases %standard-phases
+                                (replace 'check
+                                  (lambda* (#:key tests? #:allow-other-keys)
+                                    (when tests?
+                                      (setenv "HOME" (getcwd))
+                                      (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      (invoke "cargo" "test" "--locked"))))
+                                (replace 'install
+                                  (lambda* (#:key outputs #:allow-other-keys)
+                                    (let ((out (assoc-ref outputs "out")))
+                                      (install-file "target/release/gna"
+                                                    (string-append out "/bin"))
+                                      ;; The settings language, where `scheme_paths' looks for it.
+                                      (copy-recursively "scheme/gna"
+                                                        (string-append out
+                                                                       "/share/guile/site/3.0/gna"))
+                                      (install-file "README.org"
+                                                    (string-append out "/share/doc/gna"))
+                                      (install-file "NEWS.org"
+                                                    (string-append out "/share/doc/gna"))
+                                      (install-file "assets/gna.svg"
+                                                    (string-append out "/share/doc/gna/assets"))
+                                      (install-file "LICENSE"
+                                                    (string-append out "/share/licenses/gna"))))))))
     (native-inputs (list pkg-config))
     (inputs
      (append
@@ -496,40 +496,40 @@ with libguile.")
     (name "balkr")
     (version "0.8.0")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/balkr")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "1w89g4xbky8y9g5dv0j9a5df8qimxrkky64nhvs2hvz6zp2ycklg"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/balkr")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1w89g4xbky8y9g5dv0j9a5df8qimxrkky64nhvs2hvz6zp2ycklg"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/balkr"
-                             (string-append out "/bin"))
-               (copy-recursively "scheme/balkr"
-                                 (string-append out
-                                                "/share/guile/site/3.0/balkr"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/balkr"))
-               (install-file "NEWS.org"
-                             (string-append out "/share/doc/balkr"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/balkr"))))))))
+                              #:install-source? #f
+                              #:phases
+                              (modify-phases %standard-phases
+                                (replace 'check
+                                  (lambda* (#:key tests? #:allow-other-keys)
+                                    (when tests?
+                                      (setenv "HOME" (getcwd))
+                                      (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      (invoke "cargo" "test" "--locked"))))
+                                (replace 'install
+                                  (lambda* (#:key outputs #:allow-other-keys)
+                                    (let ((out (assoc-ref outputs "out")))
+                                      (install-file "target/release/balkr"
+                                                    (string-append out "/bin"))
+                                      (copy-recursively "scheme/balkr"
+                                                        (string-append out
+                                                                       "/share/guile/site/3.0/balkr"))
+                                      (install-file "README.org"
+                                                    (string-append out "/share/doc/balkr"))
+                                      (install-file "NEWS.org"
+                                                    (string-append out "/share/doc/balkr"))
+                                      (install-file "LICENSE"
+                                                    (string-append out "/share/licenses/balkr"))))))))
     (native-inputs (list pkg-config))
     (inputs
      (append
@@ -553,40 +553,40 @@ stylesheet and overflow state.")
     (name "hittir")
     (version "0.6.0")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-              (url "https://github.com/jjba23/hittir")
-              (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "0x6lp7cxj6py816jk2z43x122hnf54h0llvi902l4rspz5249cf8"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/hittir")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0x6lp7cxj6py816jk2z43x122hnf54h0llvi902l4rspz5249cf8"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
-       #:install-source? #f
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (setenv "HOME" (getcwd))
-               (setenv "XDG_RUNTIME_DIR" (getcwd))
-               (invoke "cargo" "test" "--locked"))))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let ((out (assoc-ref outputs "out")))
-               (install-file "target/release/hittir"
-                             (string-append out "/bin"))
-               (install-file "scheme/hittir/config.scm"
-                             (string-append out
-                                            "/share/guile/site/3.0/hittir"))
-               (install-file "README.org"
-                             (string-append out "/share/doc/hittir"))
-               (install-file "NEWS.org"
-                             (string-append out "/share/doc/hittir"))
-               (install-file "LICENSE"
-                             (string-append out "/share/licenses/hittir"))))))))
+                              #:install-source? #f
+                              #:phases
+                              (modify-phases %standard-phases
+                                (replace 'check
+                                  (lambda* (#:key tests? #:allow-other-keys)
+                                    (when tests?
+                                      (setenv "HOME" (getcwd))
+                                      (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      (invoke "cargo" "test" "--locked"))))
+                                (replace 'install
+                                  (lambda* (#:key outputs #:allow-other-keys)
+                                    (let ((out (assoc-ref outputs "out")))
+                                      (install-file "target/release/hittir"
+                                                    (string-append out "/bin"))
+                                      (install-file "scheme/hittir/config.scm"
+                                                    (string-append out
+                                                                   "/share/guile/site/3.0/hittir"))
+                                      (install-file "README.org"
+                                                    (string-append out "/share/doc/hittir"))
+                                      (install-file "NEWS.org"
+                                                    (string-append out "/share/doc/hittir"))
+                                      (install-file "LICENSE"
+                                                    (string-append out "/share/licenses/hittir"))))))))
     (native-inputs (list guile-3.0 pkg-config))
     (inputs
      (append

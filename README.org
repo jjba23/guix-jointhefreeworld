@@ -620,6 +620,7 @@ The repository is one module per kind of package:
   .guix-authorizations             keys whose signatures are accepted
   manifest.scm                     every package, for `guix build -m'
   channels.scm                     an example channel list with the introduction
+  channels-ci.scm                  the Guix revision the checks build against
   HACKING.org                      updating, adding, publishing, authenticating
   README.org                       this file
   maak.scm                         the repository's tasks
@@ -644,10 +645,11 @@ The repository has a [[file:maak.scm][=maak.scm=]].  With Maak installed,
 
 | Task                     | What it does                                                      |
 |--------------------------+-------------------------------------------------------------------|
-| =maak build=             | Build every package in the manifest.                              |
+| =maak build=             | Build every package in the manifest, in the pinned Guix revision. |
 | =maak build maak=        | Build one package.                                                |
 | =maak outdated=          | List the packages whose project has a newer release.              |
-| =maak fmt=               | Run =guix style= over the Scheme sources.                         |
+| =maak fmt=               | Rewrite the Scheme sources with =sift=.                           |
+| =maak check-formatting=  | Fail when a source is not the way =sift= would write it.          |
 | =maak lint=              | Lint every package, including network checks.                     |
 | =maak check=             | Lint offline, build every package, then authenticate the history. |
 | =maak shell=             | Enter a shell with the whole collection.                          |

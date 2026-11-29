@@ -1,0 +1,66 @@
+# guix-jointhefreeworld - the signed GNU Guix channel
+
+# SPDX-License-Identifier: MIT
+# Copyright © Josep Bigorra <jjbigorra@gmail.com>
+
+# One push, three steps: sign in to Byggsteg, hand it the job, follow the log
+# to a green or a red build.  The job itself is named here and defined in
+# maak.scm, so what CI runs is exactly what `maak check-formatting' and
+# `maak check' run on a machine.
+
+variables:
+  - &byggsteg_image "docker.io/jjba23/byggsteg-woodpecker:v0.3.0"
+  - &jointhefreeworld_byggsteg_url "https://byggsteg.jointhefreeworld.org"
+  - &main_branch "trunk"
+
+clone:
+  - name: "⬇️ Clone Git repository"
+    image: woodpeckerci/plugin-git
+    settings:
+      depth: 1
+
+steps:
+  get-byggsteg-token:
+    name: "🔒 Get token @ Byggsteg"
+    image: *byggsteg_image
+    when:
+      - event: [push]
+        branch: [*main_branch]
+    settings:
+      BYGGSTEG_STEP: get-token
+      BYGGSTEG_EMAIL:
+        from_secret: BYGGSTEG_EMAIL
+      BYGGSTEG_PASSWORD:
+        from_secret: BYGGSTEG_PASSWORD
+      BYGGSTEG_URL: *jointhefreeworld_byggsteg_url
+
+  submit-byggsteg-job:
+    name: "💼 Submit job @ Byggsteg"
+    image: *byggsteg_image
+    when:
+      - event: [push]
+        branch: [*main_branch]
+    settings:
+      BYGGSTEG_STEP: submit-job
+      BYGGSTEG_URL: *jointhefreeworld_byggsteg_url
+      # `maak-check-formatting' is the gate `maak fmt' cannot be -- it asks
+      # sift to check the tree instead of rewriting it -- and `maak-check'
+      # lints offline, builds every package in the pinned Guix revision and
+      # authenticates the history.  Formatting comes first so a red build
+      # names the cheapest thing first.
+      BYGGSTEG_JOB_CODE: |
+        (lambda()
+          `((task . ("maak-check-formatting" "maak-check"))
+            (project . "%%CI_REPO_NAME%%")
+            (branch-name . "%%CI_COMMIT_BRANCH%%")
+            (clone-url . "%%CI_REPO_CLONE_URL%%")))
+
+  poll-byggsteg-job:
+    name: "🔄 Poll job status @ Byggsteg"
+    image: *byggsteg_image
+    when:
+      - event: [push]
+        branch: [*main_branch]
+    settings:
+      BYGGSTEG_STEP: poll-job
+      BYGGSTEG_URL: *jointhefreeworld_byggsteg_url

@@ -1,0 +1,26 @@
+# guix-jointhefreeworld - the signed GNU Guix channel
+
+# SPDX-License-Identifier: MIT
+# Copyright © Josep Bigorra <jjbigorra@gmail.com>
+
+# The GitHub door to the same pipeline .woodpecker/byggsteg.yaml opens: one
+# push hands Byggsteg the two tasks and follows their log.  It runs on the
+# deployment because a build of the GTK4 programs needs a machine with Guix on
+# it, and the revision it builds with is the one channels-ci.scm pins.
+#
+# BYGGSTEG_EMAIL and BYGGSTEG_PASSWORD are repository secrets; `secrets:
+# inherit' hands them to the called workflow.
+
+name: CI
+
+on:
+  push:
+    branches: [trunk]
+
+jobs:
+  byggsteg:
+    uses: jjba23/byggsteg-github/.github/workflows/byggsteg.yml@trunk
+    with:
+      tasks: maak-check-formatting maak-check
+      timeout-minutes: 360
+    secrets: inherit

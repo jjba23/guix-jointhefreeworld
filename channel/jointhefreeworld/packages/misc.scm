@@ -551,7 +551,7 @@ stylesheet and overflow state.")
 (define-public hittir
   (package
     (name "hittir")
-    (version "0.6.3")
+    (version "0.8.0")
     (source
      (origin
        (method git-fetch)
@@ -560,7 +560,7 @@ stylesheet and overflow state.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0h053ggi0lxsm5rlcqa74mab5h6djkjlgz00p1i31f9sxdwrplml"))))
+        (base32 "08kpi08dadbd1qj5jr12wd59h5widba3ysc80y05cl9mrb5bwbcm"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -581,6 +581,12 @@ stylesheet and overflow state.")
                                     (when tests?
                                       (setenv "HOME" (getcwd))
                                       (setenv "XDG_RUNTIME_DIR" (getcwd))
+                                      ;; The CLI test expects a clean stderr.
+                                      ;; A build tree has no Guile compile cache,
+                                      ;; so auto-compilation would add its note
+                                      ;; to that stream.  The module is still
+                                      ;; loaded and checked, just interpreted.
+                                      (setenv "GUILE_AUTO_COMPILE" "0")
                                       (invoke "cargo" "test" "--locked"))))
                                 (replace 'install
                                   (lambda* (#:key outputs #:allow-other-keys)

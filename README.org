@@ -528,7 +528,7 @@ package table names the command.
 | =skyla=           |   0.4.0 | =skyla=               | Wallpaper engine for GTK4 Wayland desktops                     |
 | =gna=             |   0.3.3 | =gna=                 | Notification daemon and notification centre                    |
 | =balkr=           |   0.8.4 | =balkr=               | GTK4 layer-shell bar, configured in Scheme                     |
-| =hittir=          |   0.8.0 | =hittir=              | Searchable launcher, configured in Scheme                      |
+| =hittir=          |   0.8.1 | =hittir=              | Searchable launcher, configured in Scheme                      |
 | =heks-toon=       |   0.3.9 | =heks-toon=           | Keyboard reference, wallpapers, palettes, docs and reconfigure |
 
 ** The web site — =(jointhefreeworld packages site)=

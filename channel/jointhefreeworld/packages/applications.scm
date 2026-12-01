@@ -48,7 +48,7 @@
 (define-public maak
   (package
     (name "maak")
-    (version "1.6.1")
+    (version "1.6.3")
     ;; The releases are cut on GitHub, which is where the tag is pushed;
     ;; Codeberg archived its copy of this repository on 2026-11-08, so a tag
     ;; newer than that archive has nothing to fetch there.
@@ -60,7 +60,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xi1yq9r873idxsvymnqm72wkk85pk5plyf1m7viwx512lawvhwc"))))
+        (base32 "1sk0sc8ssgcd6977nw0s3qqs4vaclyiasy9j5fgrk1pzfrp3k84m"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -131,7 +131,7 @@ complexity that comes with its history.")
 (define-public ggg
   (package
     (name "ggg")
-    (version "2.3.1")
+    (version "2.4.2")
     (source
      (origin
        (method git-fetch)
@@ -140,7 +140,7 @@ complexity that comes with its history.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0idgfdh46zpa35y1ywkpa306fccpwnwli4a78zs6yllvh0vmm7ac"))))
+        (base32 "0wp65191cj48b3883caiikqq3zwyi001cbmw04j4xhq4lfwcxv67"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -191,7 +191,7 @@ from S-expressions, producing pixel-perfect output.")
 (define-public iter-vitae
   (package
     (name "iter-vitae")
-    (version "1.5.9")
+    (version "1.5.13")
     (source
      (origin
        (method git-fetch)
@@ -200,7 +200,7 @@ from S-expressions, producing pixel-perfect output.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0rbw6ds0mdl59hpxl4xma1p8mi9wvd9kkmxpx3ilzfkr4lls74rg"))))
+        (base32 "0icramd6kcdacpi3qpkxsnf52aw6j5p39sy1mndwbh2s8qccslbg"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -251,7 +251,7 @@ be updated and evolved over the years, and it supports multilingual content.")
 (define-public lenkesamler
   (package
     (name "lenkesamler")
-    (version "0.1.2")
+    (version "0.2.3")
     ;; The releases are cut on GitHub, which is where the tag is pushed;
     ;; Codeberg archived its copy of this repository, so the tag has nothing
     ;; to fetch there.
@@ -263,7 +263,7 @@ be updated and evolved over the years, and it supports multilingual content.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1pqn95alcwn91vh27cpn0zk48pir2w35cpjkirj0a84snwr7mfdk"))))
+        (base32 "04wjqrfy2ggdli5fdincicdbsw126ay2adz96x91zfyy0yh6kcps"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -407,7 +407,7 @@ ever holding them in the clear.")
 (define-public skapa
   (package
     (name "skapa")
-    (version "0.0.22")
+    (version "0.0.25")
     (source
      (origin
        (method git-fetch)
@@ -416,7 +416,7 @@ ever holding them in the clear.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0pil6g0p8cs4djl1bqx10ra9kb8shvbpim0rdbzw3xi8v0hazf1y"))))
+        (base32 "0ivh9hwnz32vn8h3pa34glr1b6j6il6pkvlx6h69pp6v8d7x0j67"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -480,7 +480,7 @@ a template system that a project can extend.")
 (define-public araneola
   (package
     (name "araneola")
-    (version "0.2.12")
+    (version "0.2.16")
     (source
      (origin
        (method git-fetch)
@@ -489,7 +489,7 @@ a template system that a project can extend.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "126sm19sc4lna8y8v7886xhfbnb3229vikw78fyjmf3bfw2jhwg8"))))
+        (base32 "1gk83vwar9hr1xqfhgx096x0pj6mmg580azzpakymri6ff840fgg"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -560,7 +560,7 @@ file from what it found.")
 (define-public mutastructura
   (package
     (name "mutastructura")
-    (version "0.9.18")
+    (version "0.9.22")
     (source
      (origin
        (method git-fetch)
@@ -569,7 +569,7 @@ file from what it found.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "13dn6m4rcidhy6xag7hb5i32amilc3mzdnwp7cm0544kgdqln45w"))))
+        (base32 "1cswlz5gxqdxl5q8wr0r2arp7nr5ab4njl0qgnr6sjn5qd12crgb"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -644,7 +644,7 @@ what makes a migration safe to run again.")
 (define-public cask-and-cons
   (package
     (name "cask-and-cons")
-    (version "0.14.0")
+    (version "0.15.0")
     (source
      (origin
        (method git-fetch)
@@ -653,7 +653,7 @@ what makes a migration safe to run again.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0b0hg6qzrrspd5nrp6ywxxi9ajq3bg3pkazwm5mzbr82948fcqr9"))))
+        (base32 "0xzj8w32bnmaz5gvwq6ki7zrwy55n1w456qrixxnhxyx30i292ha"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -734,7 +734,7 @@ runs on rather than a script that assumes the answer.")
 (define-public sift
   (package
     (name "sift")
-    (version "1.40.3")
+    (version "1.40.5")
     (source
      (origin
        (method git-fetch)
@@ -749,7 +749,7 @@ runs on rather than a script that assumes the answer.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1yl1k9wfm6vfmm3zr1d3ginwvs9rr0w6w1m0qrj5ml9b8dq94r1d"))))
+        (base32 "0ymj16zrv2c12xncbmfsm20088808b0qz1jpx5ra7dk7f62bv527"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -802,7 +802,7 @@ to.")
 (define-public guile-dokgen
   (package
     (name "guile-dokgen")
-    (version "0.23.2")
+    (version "0.23.5")
     (source
      (origin
        (method git-fetch)
@@ -811,7 +811,7 @@ to.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0fvh17k9gvcvdwqjvvdlcy1bs4ab9wx3y5g92wf682394dn3xcws"))))
+        (base32 "0alsbqb239fd4kaz83y5fhdy2m2y1mjpbk8wx5axd2mkc9c0xcpr"))))
     (build-system guile-build-system)
     (arguments
      (list

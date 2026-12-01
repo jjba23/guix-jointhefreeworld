@@ -25,7 +25,7 @@
 (define-public emacs-maak
   (package
     (name "emacs-maak")
-    (version "0.10.4")
+    (version "0.10.7")
     (source
      (origin
        (method git-fetch)
@@ -34,7 +34,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1b5a4bdg02r6dl2pnrklmlvx2pad4151hm5ay926fl64lg0q9xwx"))))
+        (base32 "1dzb4hjprw95rl4l135bjp5bws0bcpgjg275mbrxzqfxrckcgdr1"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
@@ -52,7 +52,7 @@ command away.")
 (define-public emacs-modusregel
   (package
     (name "emacs-modusregel")
-    (version "0.9.4")
+    (version "0.11.2")
     (source
      (origin
        (method git-fetch)
@@ -61,7 +61,7 @@ command away.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0k2vj1dkzdmbdlmiipcr79scb4wvh0lb2ynj5vg2j52ljh4drd5n"))))
+        (base32 "14iw99phswjcrdd62kp2fn4a7k9xjigm9awn3ds8wrifim4chyjr"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
@@ -78,7 +78,7 @@ counters, and aligns the same way in a graphical frame and in a terminal.")
 (define-public emacs-veritas
   (package
     (name "emacs-veritas")
-    (version "0.2.4")
+    (version "0.2.7")
     (source
      (origin
        (method git-fetch)
@@ -87,7 +87,7 @@ counters, and aligns the same way in a graphical frame and in a terminal.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "00cwmxjijbfb3kihisspyxqhc4csz7g25v9ibxczw9ws4pdvhfjk"))))
+        (base32 "065hlh8hha0my00cqyklqvpixhin7kxmsv1a8xb2g8jn777kf59a"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
@@ -105,7 +105,7 @@ failed.")
 (define-public emacs-welkomscherm
   (package
     (name "emacs-welkomscherm")
-    (version "1.5.4")
+    (version "1.5.7")
     (source
      (origin
        (method git-fetch)
@@ -114,7 +114,7 @@ failed.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "00c2k2wnjsmzri678wwq1s3sdagfc44rjmq642pfxnjdyf37yjvy"))))
+        (base32 "0ifmnaa76xj11vmiqgi743fbflyxh1ss57fp69lwqb8iqjh4r78z"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
@@ -131,7 +131,7 @@ nothing of the editor that Emacs does not already provide.")
 (define-public emacs-tekengrootte
   (package
     (name "emacs-tekengrootte")
-    (version "0.4.5")
+    (version "0.4.8")
     (source
      (origin
        (method git-fetch)
@@ -140,7 +140,7 @@ nothing of the editor that Emacs does not already provide.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1cpf4ypjpv6df9i022nnb23zp2ligfxm3r2sbvy0plwp7jc0w69b"))))
+        (base32 "0afw17plah5z1gfic63hx00hqva310m621jc6d5iagqy8r3mkx6b"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))

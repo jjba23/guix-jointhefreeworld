@@ -469,14 +469,14 @@ exporter, an OpenAPI generator, and a CSS generator.
 
 | Package                   | Version | What it is                                             |
 |---------------------------+---------+--------------------------------------------------------|
-| =guile-kracht=            |   0.4.2 | Opt-in prelude that enhances Guile's standard library  |
-| =guile-scriba=            |   1.1.2 | Structured logging, from console lines to JSON on disk |
-| =guile-veritas=           |   1.6.1 | Testing framework with an embedded DSL                 |
-| =guile-bewaking=          |  0.5.14 | Encrypted, lifetime-limited authentication tokens      |
-| =guile-hygguile=          |  2.8.13 | Web UI components built from SXML                      |
-| =guile-orgwebalchemy=     |   1.3.7 | Org mode to HTML and Markdown converter                |
-| =guile-openapi-generator= |  0.1.12 | OpenAPI 3 to Guile code generator                      |
-| =guile-olive-css=         |   2.0.8 | Utility-class CSS generator, with a tree shaker        |
+| =guile-kracht=            |   0.4.6 | Opt-in prelude that enhances Guile's standard library  |
+| =guile-scriba=            |   1.1.6 | Structured logging, from console lines to JSON on disk |
+| =guile-veritas=           |   1.6.4 | Testing framework with an embedded DSL                 |
+| =guile-bewaking=          |  0.5.18 | Encrypted, lifetime-limited authentication tokens      |
+| =guile-hygguile=          |  2.8.16 | Web UI components built from SXML                      |
+| =guile-orgwebalchemy=     |  1.3.11 | Org mode to HTML and Markdown converter                |
+| =guile-openapi-generator= |  0.1.15 | OpenAPI 3 to Guile code generator                      |
+| =guile-olive-css=         |  2.0.12 | Utility-class CSS generator, with a tree shaker        |
 
 ** Programs — =(jointhefreeworld packages applications)=
 :PROPERTIES:
@@ -488,17 +488,17 @@ package table names the command.
 
 | Package         | Version | Command         | What it is                                       |
 |-----------------+---------+-----------------+--------------------------------------------------|
-| =maak=          |   1.6.1 | =maak=          | Command runner à la Make, with Lisp inside       |
-| =sift=          |  1.40.3 | =sift=          | Formatter and linter for Scheme, Emacs Lisp, CL  |
-| =ggg=           |   2.3.1 | =ggg=           | SVG badge and glyph generator                    |
-| =iter-vitae=    |   1.5.9 | =iter-vitae=    | Curriculum vitae generator                       |
-| =lenkesamler=   |   0.1.2 | =lenkesamler=   | Bookmark collector and converter                 |
+| =maak=          |   1.6.3 | =maak=          | Command runner à la Make, with Lisp inside       |
+| =sift=          |  1.40.5 | =sift=          | Formatter and linter for Scheme, Emacs Lisp, CL  |
+| =ggg=           |   2.4.2 | =ggg=           | SVG badge and glyph generator                    |
+| =iter-vitae=    |  1.5.13 | =iter-vitae=    | Curriculum vitae generator                       |
+| =lenkesamler=   |   0.2.3 | =lenkesamler=   | Bookmark collector and converter                 |
 | =consceal=      |   0.1.6 | =consceal=      | Secret manager and deployer                      |
-| =skapa=         |  0.0.22 | =skapa=         | Interactive project scaffolder                   |
-| =araneola=      |  0.2.12 | =araneola=      | Site crawler and link checker                    |
-| =mutastructura= |  0.9.18 | =mutastructura= | Relational database schema migrations            |
-| =cask-and-cons= |  0.14.0 | =caco=          | Desktop setup tasks, named and written in Scheme |
-| =guile-dokgen=  |  0.23.2 | =dokgen=        | API documentation for Guile libraries, as Texinfo  |
+| =skapa=         |  0.0.25 | =skapa=         | Interactive project scaffolder                   |
+| =araneola=      |  0.2.16 | =araneola=      | Site crawler and link checker                    |
+| =mutastructura= |  0.9.22 | =mutastructura= | Relational database schema migrations            |
+| =cask-and-cons= |  0.15.0 | =caco=          | Desktop setup tasks, named and written in Scheme |
+| =guile-dokgen=  |  0.23.5 | =dokgen=        | API documentation for Guile libraries, as Texinfo  |
 
 ** Emacs packages — =(jointhefreeworld packages emacs)=
 :PROPERTIES:
@@ -507,11 +507,11 @@ package table names the command.
 
 | Package              | Version | Entry point                  | What it is                                       |
 |----------------------+---------+------------------------------+--------------------------------------------------|
-| =emacs-maak=         |  0.10.4 | =M-x maak-run-task=          | Discover and run Maak tasks from Emacs           |
-| =emacs-modusregel=   |   0.9.4 | =M-x modusregel-mode=        | Clean and fast mode line                         |
-| =emacs-veritas=      |   0.2.4 | =M-x veritas-mode=           | Emacs integration for the Veritas test framework |
-| =emacs-welkomscherm= |   1.5.4 | =M-x welkomscherm=           | Quiet welcome screen and dashboard               |
-| =emacs-tekengrootte= |   0.4.5 | =M-x tekengrootte-set-scale= | Proportionally scaled face sizes                 |
+| =emacs-maak=         |  0.10.7 | =M-x maak-run-task=          | Discover and run Maak tasks from Emacs           |
+| =emacs-modusregel=   |  0.11.2 | =M-x modusregel-mode=        | Clean and fast mode line                         |
+| =emacs-veritas=      |   0.2.7 | =M-x veritas-mode=           | Emacs integration for the Veritas test framework |
+| =emacs-welkomscherm= |   1.5.7 | =M-x welkomscherm=           | Quiet welcome screen and dashboard               |
+| =emacs-tekengrootte= |   0.4.8 | =M-x tekengrootte-set-scale= | Proportionally scaled face sizes                 |
 
 ** Other — =(jointhefreeworld packages misc)=
 :PROPERTIES:
@@ -520,15 +520,15 @@ package table names the command.
 
 | Package           | Version | Command / entry point | What it is                                                     |
 |-------------------+---------+-----------------------+----------------------------------------------------------------|
-| =guile-heks-bash= |   2.2.7 | — (library)           | Bash configuration generated from Scheme                       |
-| =lambdock=        |  2.3.4 | =lambdock=            | Wayland dock built with GTK4, configurable in Guile            |
-| =gagn=            |   0.5.3 | =gagn=                | Floating desktop widget cards                                  |
-| =loka=            |   0.5.2 | =loka=                | Wayland lock screen and session authenticator                  |
-| =kveld=           |   0.3.3 | =kveld=               | Night light for Wayland and X11, scheduled in Scheme           |
-| =skyla=           |   0.4.0 | =skyla=               | Wallpaper engine for GTK4 Wayland desktops                     |
-| =gna=             |   0.3.3 | =gna=                 | Notification daemon and notification centre                    |
-| =balkr=           |   0.8.4 | =balkr=               | GTK4 layer-shell bar, configured in Scheme                     |
-| =hittir=          |   0.8.1 | =hittir=              | Searchable launcher, configured in Scheme                      |
+| =guile-heks-bash= |  2.2.11 | — (library)           | Bash configuration generated from Scheme                       |
+| =lambdock=        |  2.3.8 | =lambdock=            | Wayland dock built with GTK4, configurable in Guile            |
+| =gagn=            |   0.7.1 | =gagn=                | Floating desktop widget cards                                  |
+| =loka=            |   0.7.0 | =loka=                | Wayland lock screen and session authenticator                  |
+| =kveld=           |   0.3.6 | =kveld=               | Night light for Wayland and X11, scheduled in Scheme           |
+| =skyla=           |   0.6.1 | =skyla=               | Wallpaper engine for GTK4 Wayland desktops                     |
+| =gna=             |   0.7.1 | =gna=                 | Notification daemon and notification centre                    |
+| =balkr=           |  0.11.1 | =balkr=               | GTK4 layer-shell bar, configured in Scheme                     |
+| =hittir=          |   0.8.4 | =hittir=              | Searchable launcher, configured in Scheme                      |
 | =heks-toon=       |   0.3.9 | =heks-toon=           | Keyboard reference, wallpapers, palettes, docs and reconfigure |
 
 ** The web site — =(jointhefreeworld packages site)=
@@ -538,7 +538,7 @@ package table names the command.
 
 | Package            | Version | Commands                                           | What it is                                |
 |--------------------+---------+----------------------------------------------------+-------------------------------------------|
-| =jointhefreeworld= |   1.5.4 | =jointhefreeworld-build=, =jointhefreeworld-serve= | The jointhefreeworld.org site and builder |
+| =jointhefreeworld= |   1.7.1 | =jointhefreeworld-build=, =jointhefreeworld-serve= | The jointhefreeworld.org site and builder |
 
 * Authentication and security
 :PROPERTIES:

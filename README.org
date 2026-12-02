@@ -498,7 +498,7 @@ package table names the command.
 | =araneola=      |  0.2.16 | =araneola=      | Site crawler and link checker                    |
 | =mutastructura= |  0.9.22 | =mutastructura= | Relational database schema migrations            |
 | =cask-and-cons= |  0.15.0 | =caco=          | Desktop setup tasks, named and written in Scheme |
-| =guile-dokgen=  |  0.23.5 | =dokgen=        | API documentation for Guile libraries, as Texinfo  |
+| =guile-dokgen=  |  0.23.6 | =dokgen=        | API documentation for Guile libraries, as Texinfo  |
 
 ** Emacs packages — =(jointhefreeworld packages emacs)=
 :PROPERTIES:
@@ -526,8 +526,8 @@ package table names the command.
 | =loka=            |   0.7.0 | =loka=                | Wayland lock screen and session authenticator                  |
 | =kveld=           |   0.3.6 | =kveld=               | Night light for Wayland and X11, scheduled in Scheme           |
 | =skyla=           |   0.6.1 | =skyla=               | Wallpaper engine for GTK4 Wayland desktops                     |
-| =gna=             |   0.7.1 | =gna=                 | Notification daemon and notification centre                    |
-| =balkr=           |  0.11.2 | =balkr=               | GTK4 layer-shell bar, configured in Scheme                     |
+| =gna=             |   0.8.0 | =gna=                 | Notification daemon and notification centre                    |
+| =balkr=           |  0.12.0 | =balkr=               | GTK4 layer-shell bar, configured in Scheme                     |
 | =hittir=          |   0.8.4 | =hittir=              | Searchable launcher, configured in Scheme                      |
 | =heks-toon=       |   0.3.9 | =heks-toon=           | Keyboard reference, wallpapers, palettes, docs and reconfigure |
 

@@ -802,7 +802,7 @@ to.")
 (define-public guile-dokgen
   (package
     (name "guile-dokgen")
-    (version "0.23.5")
+    (version "0.23.6")
     (source
      (origin
        (method git-fetch)
@@ -811,7 +811,7 @@ to.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0alsbqb239fd4kaz83y5fhdy2m2y1mjpbk8wx5axd2mkc9c0xcpr"))))
+        (base32 "15zf9kjhyr4b4l9qpm94nhjay0jxy4viv0s4zh57mq9h3850xl3y"))))
     (build-system guile-build-system)
     (arguments
      (list

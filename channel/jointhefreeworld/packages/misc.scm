@@ -437,7 +437,7 @@ the file.")
 (define-public gna
   (package
     (name "gna")
-    (version "0.7.1")
+    (version "0.8.0")
     (source
      (origin
        (method git-fetch)
@@ -446,7 +446,7 @@ the file.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "189r714a0xydj2jxgz46y8fmk43g3lia75z9k6fb92caqrshzfd4"))))
+        (base32 "14r10fp6a5vk4dr0r0kzh89xfksgz02zv3r8m9843yfdlpj3kswj"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -507,7 +507,7 @@ with libguile.")
 (define-public balkr
   (package
     (name "balkr")
-    (version "0.11.2")
+    (version "0.12.0")
     (source
      (origin
        (method git-fetch)
@@ -516,7 +516,7 @@ with libguile.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0vrjgm6rf7pbij9c8djhs14n8g6c9bs4an1sdjf3wsngazmrd6xn"))))
+        (base32 "1aymcc3bmv53560b5ca76ky0kkc351b1ya10vd5psnh15j6lk02g"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()

@@ -25,7 +25,7 @@
        (name 'guix)
        (url "https://codeberg.org/guix/guix.git")
        (branch "master")
-       (commit "ecbebf72c5f59f96aed8d18cfdd0097d7230a1e2")
+       (commit "75f5915409a6343ce3d0803d2d469fe3b7aad2ff")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"

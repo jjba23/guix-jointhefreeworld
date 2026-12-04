@@ -644,7 +644,7 @@ what makes a migration safe to run again.")
 (define-public cask-and-cons
   (package
     (name "cask-and-cons")
-    (version "0.15.2")
+    (version "0.16.0")
     (source
      (origin
        (method git-fetch)
@@ -653,7 +653,7 @@ what makes a migration safe to run again.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1r54r9sw618m16xllfplmmjnh2aaffhy54vg5xrh34a7cra6i0k2"))))
+        (base32 "1ckk8x6lyys086kk5h5hpz93vrjkdr178cc1lhviasczg71kiqh1"))))
     (build-system guile-build-system)
     (arguments
      (list

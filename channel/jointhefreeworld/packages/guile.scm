@@ -246,7 +246,7 @@ schemes described by the specification.")
 (define-public guile-olive-css
   (package
     (name "guile-olive-css")
-    (version "2.3.0")
+    (version "2.3.1")
     (source
      (origin
        (method git-fetch)
@@ -255,7 +255,7 @@ schemes described by the specification.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "04lcr0lgf2nyfgfffahjsq597g3z5gpph724380b3hyf45bmls0s"))))
+        (base32 "12sbbi21kpnxn6pdsdxx2cch3ihs8bz89p8h4x2b56vpls2irj1j"))))
     (build-system guile-build-system)
     (arguments
      (list

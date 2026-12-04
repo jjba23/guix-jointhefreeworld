@@ -37,7 +37,7 @@
 (define-public jointhefreeworld
   (package
     (name "jointhefreeworld")
-    (version "1.7.3")
+    (version "1.7.8")
     (source
      (origin
        (method git-fetch)
@@ -46,7 +46,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dq83wfxd16imj2jrfr4s460gg6i7x3f06p3b61bavn1ns03jqvk"))))
+        (base32 "0ixk0gqk1qncgrakig0bk0kjpi3yn7aaar3ri9hpdbblqm6zz3v5"))))
     (build-system trivial-build-system)
     (arguments
      (list

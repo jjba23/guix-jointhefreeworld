@@ -507,7 +507,7 @@ with libguile.")
 (define-public balkr
   (package
     (name "balkr")
-    (version "0.12.2")
+    (version "0.14.0")
     (source
      (origin
        (method git-fetch)
@@ -516,7 +516,7 @@ with libguile.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1kpsnqdq3hz5cmxirxlsh7l4z5p6gi718qv462daag7hlgw4vfd3"))))
+        (base32 "00yl999rcx4l3i56dhqwmxz9qjqa0pgrjj0m4clhfa2268zb5yis"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()

@@ -68,7 +68,7 @@ without forking the language's standard library.")
 (define-public guile-scriba
   (package
     (name "guile-scriba")
-    (version "1.1.9")
+    (version "1.2.1")
     (source
      (origin
        (method git-fetch)
@@ -77,7 +77,7 @@ without forking the language's standard library.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0cm234z1v7a197pfjf5rsfbbq3w19dg9hm5x1nkr3dh2v5g6bhs5"))))
+        (base32 "122935bzll6fd5m5g2jv226zqh2rgxv77zj3zn5n53ggvzwb82qs"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -158,7 +158,7 @@ as web session cookies or as authenticating API calls.")
 (define-public guile-hygguile
   (package
     (name "guile-hygguile")
-    (version "2.10.0")
+    (version "2.10.2")
     (source
      (origin
        (method git-fetch)
@@ -167,7 +167,7 @@ as web session cookies or as authenticating API calls.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1rn97vjs5z0kd9x1gdxmyvrrhvz8h3cp0gbdqmzbciz0wy9m082g"))))
+        (base32 "156zqb318gjnabhv8ydwrhfavsbzz9pg09pckvdnq7h4vvgp3yg6"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -215,7 +215,7 @@ renderers, and the tree itself can be handed to another language as JSON.")
 (define-public guile-openapi-generator
   (package
     (name "guile-openapi-generator")
-    (version "0.1.19")
+    (version "0.1.20")
     (source
      (origin
        (method git-fetch)
@@ -224,7 +224,7 @@ renderers, and the tree itself can be handed to another language as JSON.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "07yk3j5f8dkqg88cg7993c4grjj0ky50fbqw5pnyg6mrgphgd1y5"))))
+        (base32 "1xnr6xqljk8i8pg3aiavkqb4paizfyhdy4qp0ya8snazx5xm2msd"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))

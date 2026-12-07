@@ -25,7 +25,7 @@
 (define-public emacs-maak
   (package
     (name "emacs-maak")
-    (version "0.10.7")
+    (version "0.11.0")
     (source
      (origin
        (method git-fetch)
@@ -34,7 +34,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dzb4hjprw95rl4l135bjp5bws0bcpgjg275mbrxzqfxrckcgdr1"))))
+        (base32 "16z4hdk3p9xmjw31a5g6jrfk2lcifgjdfsz01spmvdnwqb62r976"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))

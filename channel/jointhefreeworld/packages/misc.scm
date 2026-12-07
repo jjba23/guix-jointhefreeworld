@@ -60,7 +60,7 @@
 (define-public guile-heks-bash
   (package
     (name "guile-heks-bash")
-    (version "2.2.14")
+    (version "2.2.15")
     (source
      (origin
        (method git-fetch)
@@ -69,7 +69,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1798icv54090sz4bmbvagz2r8ckfazn1qv89vh7rifzf429lgq7p"))))
+        (base32 "0ndll7nid6dsxs83cwdg7y1y2lcidx0r7amqxrr8fmr91ni7926p"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -323,7 +323,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public kveld
   (package
     (name "kveld")
-    (version "0.3.7")
+    (version "0.4.0")
     (source
      (origin
        (method git-fetch)
@@ -332,7 +332,7 @@ triggers, and a GNU Guile Scheme theme.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1pps4cycrl9fx4dc1gjhgvs83yyvqkmiwc7gzfhi78rmc1a6yb0g"))))
+        (base32 "0a5xs4bbnc74mwdxd5pv1i6j1k0fdn02sg264v2kvwp9r8lqknnv"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -382,7 +382,7 @@ socket.")
 (define-public skyla
   (package
     (name "skyla")
-    (version "0.6.2")
+    (version "0.7.0")
     (source
      (origin
        (method git-fetch)
@@ -391,7 +391,7 @@ socket.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0hmjg7wv7x0x05m1smsc39jb7zvj4f269hpbl4mzh2k39b0ajjlg"))))
+        (base32 "1355gam79rjqwmprayz39k7d9gs7cids4b8dqyx6jhy3izx2sy8x"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -507,7 +507,7 @@ with libguile.")
 (define-public balkr
   (package
     (name "balkr")
-    (version "0.14.0")
+    (version "1.1.0")
     (source
      (origin
        (method git-fetch)
@@ -516,7 +516,7 @@ with libguile.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "00yl999rcx4l3i56dhqwmxz9qjqa0pgrjj0m4clhfa2268zb5yis"))))
+        (base32 "1g56rjpydvilmm6y0gjf0p3jcr3ynmym0ika8chhxjlxclpwwbnb"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()

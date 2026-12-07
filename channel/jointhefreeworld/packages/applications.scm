@@ -644,7 +644,7 @@ what makes a migration safe to run again.")
 (define-public cask-and-cons
   (package
     (name "cask-and-cons")
-    (version "0.16.0")
+    (version "0.17.0")
     (source
      (origin
        (method git-fetch)
@@ -653,7 +653,7 @@ what makes a migration safe to run again.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ckk8x6lyys086kk5h5hpz93vrjkdr178cc1lhviasczg71kiqh1"))))
+        (base32 "0p5czsp32jf72s8yz3i5jnp8bm764lmysl9bh6gyazmmjbwrgqnz"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -664,7 +664,7 @@ what makes a migration safe to run again.")
             (lambda _
               (let ((data (string-append
                            #$output "/share/guile/site/3.0/cask-and-cons")))
-                (install-file "src/cask-and-cons/omniwm-settings.toml" data)
+                (install-file "src/cask-and-cons/omniwm-settings.luau" data)
                 (install-file "src/cask-and-cons/shell-lib.zsh" data)
                 (install-file "src/cask-and-cons/notes.zsh" data)
                 (install-file "src/cask-and-cons/lesskey" data))))
@@ -734,7 +734,7 @@ runs on rather than a script that assumes the answer.")
 (define-public sift
   (package
     (name "sift")
-    (version "1.42.4")
+    (version "1.45.0")
     (source
      (origin
        (method git-fetch)
@@ -749,7 +749,7 @@ runs on rather than a script that assumes the answer.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "13xd6s6jsgnfrhh9gsnh0lpva4p35lgl4gas3vcib307f5d4kfw5"))))
+        (base32 "1syy3vghafkb17n061ybw0wi7bmxk9s22j855bwjafqz7w1x5cg7"))))
     (build-system guile-build-system)
     (arguments
      (list

@@ -214,9 +214,11 @@ the distribution are built by one Guix rather than two.
 
 =maak check-formatting= exists because =maak fmt= cannot fail: it rewrites the
 tree it is judging.  The gate asks =sift= to check instead, so a tree CI accepts
-is a tree a reader will find formatted.  It calls the =sift= on =PATH=, the one
-=maak fmt= calls, so the two agree; running the channel's own =sift= from the pin
-is the next step if a machine's copy ever differs.
+is a tree a reader will find formatted.  Both tasks run the =sift= the channel
+pins, through =guix time-machine= with =channels-ci.scm=, so the tree is judged
+by the formatter of the pin and not by whichever copy the machine happens to
+have: a =sift= from =PATH= is a version nobody pinned, and a machine without one
+fails the gate before it reads a file.
 
 * Security checklist
 

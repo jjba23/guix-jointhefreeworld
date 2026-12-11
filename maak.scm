@@ -188,10 +188,34 @@ accepts is the tree that task would write."
   (run (append (pinned-sift) (list "sift" "check" "."))
        #:verbose? #t))
 
+(define (keyring-reference)
+  "Return the branch to read the keyring from, fetching it when it is absent.
+
+`guix git authenticate' reads the authorizations from a branch of its own, and
+a checkout that fetched only the branch it builds -- what a single-branch clone
+and a pipeline's checkout both are -- does not carry that branch at all.  The
+gate then fails on the checkout rather than on the history, which is what it
+did on the deployments until this learned to look.
+
+A branch that is already there is used where it is, so a full clone asks the
+network for nothing."
+  (define (present? reference)
+    (pipeline-ok? (run-pipeline (list (list "git" "rev-parse" "--verify" "--quiet"
+                                            reference))
+                                #:capture? #t
+                                #:allow-failure? #t)))
+  (cond [(present? "refs/heads/keyring") "keyring"]
+        [(present? "refs/remotes/origin/keyring") "origin/keyring"]
+        [else (git (list "fetch" "origin"
+                         "refs/heads/keyring:refs/remotes/origin/keyring")
+                   #:verbose? #t)
+          "origin/keyring"]))
+
 (define (authenticate)
   "Verify the channel's commit signatures from the introduction to HEAD."
   (run (list "guix" "git" "authenticate"
-             introductory-commit signing-fingerprint)
+             introductory-commit signing-fingerprint
+             (~ "--keyring=~a" (keyring-reference)))
        #:verbose? #t))
 
 (define (check)

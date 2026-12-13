@@ -128,7 +128,7 @@ failures with the values that produced them.")
 (define-public guile-bewaking
   (package
     (name "guile-bewaking")
-    (version "2.3.1")
+    (version "3.0.0")
     (source
      (origin
        (method git-fetch)
@@ -137,7 +137,7 @@ failures with the values that produced them.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1g2q56gd9jvwc7aw8n5miyybcqvj6pvjsy3qmg3pc5q9vns76q5g"))))
+        (base32 "1irshfk32zhb7ishfgdcvglk7nggnks1mdffbknaz6ivmb41aj5g"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))

@@ -60,7 +60,7 @@
 (define-public guile-heks-bash
   (package
     (name "guile-heks-bash")
-    (version "2.2.15")
+    (version "2.2.17")
     (source
      (origin
        (method git-fetch)
@@ -69,7 +69,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ndll7nid6dsxs83cwdg7y1y2lcidx0r7amqxrr8fmr91ni7926p"))))
+        (base32 "1i7gwj0mx2z0qz6aw8q1hfy73bc4d5nl4ggnsdh5la3bqrwbk5ic"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -109,7 +109,7 @@ integrates ble.sh, fzf and direnv.")
 (define-public lambdock
   (package
     (name "lambdock")
-    (version "2.3.11")
+    (version "2.3.14")
     (source
      (origin
        (method git-fetch)
@@ -118,7 +118,7 @@ integrates ble.sh, fzf and direnv.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "185day2r0zq2y0p0vfb43g4cwkfw8yavrjwr6q7fgkv5hnybcf10"))))
+        (base32 "1wxmwxq22620rdf5y5abjpfc012ff99717xsnyfa8wfhrhd71202"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      ;; The wrap-glib-or-gtk phase points GSETTINGS_SCHEMA_DIR and
@@ -200,7 +200,7 @@ be changed while it runs, from a REPL, without a restart.")
 (define-public gagn
   (package
     (name "gagn")
-    (version "0.7.2")
+    (version "0.8.0")
     (source
      (origin
        (method git-fetch)
@@ -209,7 +209,7 @@ be changed while it runs, from a REPL, without a restart.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "08c1f89aa6j5syifag02xc1d4sds8s76144z0s1j3sg9wc1q6zjz"))))
+        (base32 "1lx0qvmlcaaghzb1q7l911rf0f2n08599qn22nxd24vkgdsj5371"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -264,7 +264,7 @@ that file describes.")
 (define-public loka
   (package
     (name "loka")
-    (version "0.7.1")
+    (version "0.7.2")
     (source
      (origin
        (method git-fetch)
@@ -273,7 +273,7 @@ that file describes.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ad5izm3z6xi9n3gl4pjd0mzcwd9l98lnzkjvwkly5d5n714g3b6"))))
+        (base32 "1chshh2yhxqpsx8gr60iz2f9wc4wl13j3a52sz4iwjjzk11a8rxy"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '("loka")
@@ -323,7 +323,7 @@ triggers, and a GNU Guile Scheme theme.")
 (define-public kveld
   (package
     (name "kveld")
-    (version "0.4.0")
+    (version "0.4.1")
     (source
      (origin
        (method git-fetch)
@@ -332,7 +332,7 @@ triggers, and a GNU Guile Scheme theme.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0a5xs4bbnc74mwdxd5pv1i6j1k0fdn02sg264v2kvwp9r8lqknnv"))))
+        (base32 "1fww3p4fs2zji810m1z3j47hfmbw74jizmbmcq4j1hylwdlp6l6s"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -382,7 +382,7 @@ socket.")
 (define-public skyla
   (package
     (name "skyla")
-    (version "0.7.0")
+    (version "0.7.2")
     (source
      (origin
        (method git-fetch)
@@ -391,7 +391,7 @@ socket.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1355gam79rjqwmprayz39k7d9gs7cids4b8dqyx6jhy3izx2sy8x"))))
+        (base32 "02abcn5dn2aw6pzdg9vb2q9i9cvfvb14fi7y8jr98b9jqqj20f8a"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -437,7 +437,7 @@ the file.")
 (define-public gna
   (package
     (name "gna")
-    (version "0.8.1")
+    (version "0.9.0")
     (source
      (origin
        (method git-fetch)
@@ -446,7 +446,7 @@ the file.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0g3r7bran3s1hfkg26fhfwrlwbk73bzxaqjq61syb9p25hj69cj6"))))
+        (base32 "0spy19ijpkja8iqnmi3cihy5kr7z31kfkccfpdgax10y7wga57ix"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -507,7 +507,7 @@ with libguile.")
 (define-public balkr
   (package
     (name "balkr")
-    (version "1.1.1")
+    (version "1.2.1")
     (source
      (origin
        (method git-fetch)
@@ -516,7 +516,7 @@ with libguile.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ky861pi04lfz4g9qx8nc6mk2761n64g2akn4arayscq00psvmqj"))))
+        (base32 "0i1nasj77rxvfcg3vi1qkp4svnl6xfckm8imcddy8c6n71giig1n"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()
@@ -572,7 +572,7 @@ stylesheet and overflow state.")
 (define-public hittir
   (package
     (name "hittir")
-    (version "0.8.5")
+    (version "0.8.6")
     (source
      (origin
        (method git-fetch)
@@ -581,7 +581,7 @@ stylesheet and overflow state.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0lq9rdl09zljzvlz1z2444hmazj2mjsnng0fcjgq9dkdqjagdkgg"))))
+        (base32 "0h2z2d2qxfcixj21jnr6r575bafik0g28zy04xsy4lg1m407xz45"))))
     (build-system cargo-build-system)
     (arguments
      '(#:cargo-package-crates '()

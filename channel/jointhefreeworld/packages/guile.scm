@@ -41,7 +41,7 @@
 (define-public guile-kracht
   (package
     (name "guile-kracht")
-    (version "0.4.9")
+    (version "0.4.12")
     (source
      (origin
        (method git-fetch)
@@ -50,7 +50,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zidykwfzpsi21bjzx28ljgq4jchskzcq131i1fcv80gfjcga66r"))))
+        (base32 "13w202y90fzn622i8pwqv7yzrkyqyf23xlfw5yclmsfsg79mkkdc"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -68,7 +68,7 @@ without forking the language's standard library.")
 (define-public guile-scriba
   (package
     (name "guile-scriba")
-    (version "1.2.1")
+    (version "1.2.4")
     (source
      (origin
        (method git-fetch)
@@ -77,7 +77,7 @@ without forking the language's standard library.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "122935bzll6fd5m5g2jv226zqh2rgxv77zj3zn5n53ggvzwb82qs"))))
+        (base32 "186xm2417vb0dwpn84hnhsfks74fv5q8m1rxj49fnrf8ff415g7k"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -98,7 +98,7 @@ variables, dynamically scoped log contexts and ahead-of-time level filtering.")
 (define-public guile-veritas
   (package
     (name "guile-veritas")
-    (version "1.6.8")
+    (version "1.6.10")
     (source
      (origin
        (method git-fetch)
@@ -107,7 +107,7 @@ variables, dynamically scoped log contexts and ahead-of-time level filtering.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xkg1nc30d4qr741i06dchyjym44add1zwgmbmx9zx7gr0kznj8s"))))
+        (base32 "1jg9cbm98ajq0z0v22vs48myi52yzd4xmkwixchlkzazimi7qqrd"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -158,7 +158,7 @@ as web session cookies or as authenticating API calls.")
 (define-public guile-hygguile
   (package
     (name "guile-hygguile")
-    (version "2.10.2")
+    (version "2.10.5")
     (source
      (origin
        (method git-fetch)
@@ -167,7 +167,7 @@ as web session cookies or as authenticating API calls.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "156zqb318gjnabhv8ydwrhfavsbzz9pg09pckvdnq7h4vvgp3yg6"))))
+        (base32 "0m8qc07l2xawy18fyszqw8bwf8gww7w6lq1yki0xlylbrir990x8"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -187,7 +187,7 @@ counterparts, easing the learning curve and reducing cognitive load.")
 (define-public guile-orgwebalchemy
   (package
     (name "guile-orgwebalchemy")
-    (version "1.3.14")
+    (version "1.3.17")
     (source
      (origin
        (method git-fetch)
@@ -196,7 +196,7 @@ counterparts, easing the learning curve and reducing cognitive load.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0c02r8f77gl3a9d9fw93p9kr709ygnapr2ddgzi5rxmik2rcjzcy"))))
+        (base32 "0c2km85m0h325was8v7cj7jmnkwggqjv588vm8549fgj0n0aslvl"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -215,7 +215,7 @@ renderers, and the tree itself can be handed to another language as JSON.")
 (define-public guile-openapi-generator
   (package
     (name "guile-openapi-generator")
-    (version "0.1.20")
+    (version "0.1.23")
     (source
      (origin
        (method git-fetch)
@@ -224,7 +224,7 @@ renderers, and the tree itself can be handed to another language as JSON.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xnr6xqljk8i8pg3aiavkqb4paizfyhdy4qp0ya8snazx5xm2msd"))))
+        (base32 "173z1qikbkrw987x8kxayqn9c6kf3fjl48mlsxfmmdrjwpii9xri"))))
     (build-system guile-build-system)
     (arguments
      (list #:source-directory "src"))
@@ -246,7 +246,7 @@ schemes described by the specification.")
 (define-public guile-olive-css
   (package
     (name "guile-olive-css")
-    (version "2.3.1")
+    (version "2.3.4")
     (source
      (origin
        (method git-fetch)
@@ -255,7 +255,7 @@ schemes described by the specification.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "12sbbi21kpnxn6pdsdxx2cch3ihs8bz89p8h4x2b56vpls2irj1j"))))
+        (base32 "0dmr0phnzb5fbfv9fxlgf8krzzs037jh5r92a4srjql0aqdarwd0"))))
     (build-system guile-build-system)
     (arguments
      (list

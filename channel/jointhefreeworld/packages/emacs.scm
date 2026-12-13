@@ -25,7 +25,7 @@
 (define-public emacs-maak
   (package
     (name "emacs-maak")
-    (version "0.11.0")
+    (version "0.11.1")
     (source
      (origin
        (method git-fetch)
@@ -34,7 +34,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "16z4hdk3p9xmjw31a5g6jrfk2lcifgjdfsz01spmvdnwqb62r976"))))
+        (base32 "16mp0fiwhgqd8ckpj3h00c2zy4nidxcxgazngg06n77c826x09dc"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
@@ -52,7 +52,7 @@ command away.")
 (define-public emacs-modusregel
   (package
     (name "emacs-modusregel")
-    (version "0.11.2")
+    (version "0.11.3")
     (source
      (origin
        (method git-fetch)
@@ -61,7 +61,7 @@ command away.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "14iw99phswjcrdd62kp2fn4a7k9xjigm9awn3ds8wrifim4chyjr"))))
+        (base32 "0m7krb9b0a7n18x982n1hj2i9c9002swh14lyk3nfrs02d2kz5qp"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
@@ -105,7 +105,7 @@ failed.")
 (define-public emacs-welkomscherm
   (package
     (name "emacs-welkomscherm")
-    (version "1.5.7")
+    (version "1.5.8")
     (source
      (origin
        (method git-fetch)
@@ -114,7 +114,7 @@ failed.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ifmnaa76xj11vmiqgi743fbflyxh1ss57fp69lwqb8iqjh4r78z"))))
+        (base32 "17kn1ghyid0dvz7s7pqhq4zc75q0lprfj1hp2m7hpzin7n5603y9"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
@@ -131,7 +131,7 @@ nothing of the editor that Emacs does not already provide.")
 (define-public emacs-tekengrootte
   (package
     (name "emacs-tekengrootte")
-    (version "0.4.8")
+    (version "0.4.9")
     (source
      (origin
        (method git-fetch)
@@ -140,7 +140,7 @@ nothing of the editor that Emacs does not already provide.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0afw17plah5z1gfic63hx00hqva310m621jc6d5iagqy8r3mkx6b"))))
+        (base32 "0600qzpl1qi1c8011yvw8mgkxwc5i1lgzcp82yawprwn7000njs1"))))
     (build-system emacs-build-system)
     (arguments
      (list #:tests? #f))
